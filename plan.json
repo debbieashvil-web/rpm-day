@@ -1,21 +1,25 @@
 {
- "date": "2026-11-26",
- "title": "Thu Nov 26",
- "tag": "Thanksgiving: gym, gratitude, and a few happy lessons 🦃",
- "result": "A strong gym morning, my income hour and creative block protected, lessons taught, and a warm Thanksgiving evening.",
- "why": "A healthy, energized body, a romantic relationship, reaching millions with my music, and a deep connection with my Creator. Work I look forward to builds the life I want. 💛",
+ "date": "2026-11-29",
+ "title": "Sun Nov 29",
+ "tag": "Reset Sunday: create, build, teach 🌱",
+ "result": "Make something, move the Bank Game forward, and set up the week.",
+ "why": "A healthy, energized body, a romantic relationship, reaching millions with my music, and a deep connection with my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk + gym (upper + press) + Human Garage",
+   "label": "Vocals",
+   "domainId": "music-creativity"
+  },
+  {
+   "label": "Human Garage",
    "domainId": "body"
   },
   {
-   "label": "Income hour right after lunch (first move: open the doc and write one line)",
-   "domainId": "career"
+   "label": "Creative block 9-10 AM",
+   "domainId": "music-creativity"
   },
   {
-   "label": "Creative block, 3:00-3:45 PM (first move: open my song in Logic, sing one verse take)",
-   "domainId": "music-creativity"
+   "label": "Income hour: Bank Game",
+   "domainId": "career"
   }
  ],
  "sections": [
@@ -26,18 +30,23 @@
    "items": [
     [
      "m0",
-     "9:00 AM",
-     "Body: gym upper + press, Human Garage 💪 (Ember)"
+     "Morning",
+     "Vocals 🎤 (Songbird)"
     ],
     [
      "m1",
-     "1:00 PM",
-     "Income hour: 2-minute first move, then keep going ☕ (Teacher's Bell)"
+     "Morning",
+     "Human Garage 💪 (Ember)"
     ],
     [
      "m2",
-     "3:00 PM",
-     "Creative block: open my song in Logic, one verse take 🎬 (Songbird)"
+     "9:00 AM",
+     "Creative block: record a video or music take 🎬 (Songbird)"
+    ],
+    [
+     "m3",
+     "11:45 AM",
+     "Income hour: Bank Game 🪙 (Teacher's Bell)"
     ]
    ]
   },
@@ -48,105 +57,85 @@
    "items": [
     [
      "s0",
-     "7:00 AM",
-     "Wake up + 5-min vocals 🎤 (Songbird)"
-    ],
-    [
-     "s1",
-     "7:30 AM",
+     "Morning",
      "Hour of Power walk 🌅 (Ember)"
     ],
     [
+     "s1",
+     "Morning",
+     "Human Garage 💪 (Ember)"
+    ],
+    [
      "s2",
-     "8:30 AM",
-     "Gratitude list: 3 things I'm thankful for 🦃 (Still Water)"
+     "9:00 AM",
+     "Creative block 🎬 (Songbird)"
     ],
     [
      "s3",
-     "9:00 AM",
-     "Gym: upper + press (leave about 8:50) 🏋️‍♀️ (Ember)"
+     "10:00 AM",
+     "Weekly check-in with my coach bot ✅ (Still Water)"
     ],
     [
      "s4",
      "10:30 AM",
-     "Human Garage + protein breakfast 💪🥚 (Ember)"
+     "Build this week's lesson sheets in one batch 📄 (Teacher's Bell)"
     ],
     [
      "s5",
-     "12:30 PM",
+     "11:15 AM",
      "Lunch 🥗 (Ember)"
     ],
     [
      "s6",
-     "1:00 PM",
-     "⭐ Income hour ☕ (Teacher's Bell)"
+     "11:45 AM",
+     "Income hour: Bank Game 🪙 (Teacher's Bell)"
     ],
     [
      "s7",
-     "3:00 PM",
-     "⭐ Creative block, 45 min 🎬 (Songbird)"
+     "1:10 PM",
+     "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s8",
-     "4:30 PM",
-     "Teach lesson (if confirmed) 🎹 (Teacher's Bell)"
+     "1:45 PM",
+     "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s9",
-     "5:30 PM",
-     "Teach lesson 🎹 (Teacher's Bell)"
+     "Afternoon",
+     "Quality time with a friend before she leaves 💛 (Warm Bread)"
     ],
     [
      "s10",
-     "6:00 PM",
-     "Teach lesson 🎹 (Teacher's Bell)"
+     "5:00 PM",
+     "Meal prep hour 🍗 (Ember)"
     ],
     [
      "s11",
-     "6:35 PM",
-     "Teach lesson 🎹 (Teacher's Bell)"
-    ],
-    [
-     "s12",
      "Evening",
-     "Thanksgiving dinner, phone away, be present 🍂 (Warm Bread)"
-    ],
-    [
-     "s13",
-     "After dinner",
      "Piano or guitar, 10 min 🎸 (Songbird)"
     ],
     [
-     "s14",
-     "11:00 PM",
-     "Phone on the charger, away from bed 📵 (Still Water)"
-    ],
-    [
-     "s15",
+     "s12",
      "11:30 PM",
      "Lights out 😴 (Still Water)"
     ]
    ]
   },
   {
-   "name": "📅 Later this week",
+   "name": "🗂️ Later this week",
    "color": "#6B7280",
    "tint": "#F3F4F6",
    "items": [
     [
      "l1",
-     "Fri",
-     "Low-impact cardio + Shabbos prep 🕯️ (Ember, Candlelight)"
+     "Mon",
+     "Gym: upper body 💪 (Ember)"
     ],
     [
      "l2",
-     "Sat",
-     "Shabbos, light and cozy 🕯️ (Candlelight)"
-    ],
-    [
-     "l3",
-     "Sun",
-     "Weekly RPM planning 🗺️ (Teacher's Bell)"
+     "Mon",
+     "One phone call 📞 (Still Water)"
     ]
    ]
   }
