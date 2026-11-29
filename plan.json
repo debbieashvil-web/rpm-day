@@ -1,25 +1,25 @@
 {
- "date": "2026-11-28",
- "title": "Sat Nov 28",
- "tag": "Shabbos light day with a friend 🕯️",
- "result": "Rest, connect, and collect a few cozy wins.",
- "why": "A healthy, energized body, a romantic relationship, reaching millions with my music, and a deep connection with my Creator. Rest is part of how I win. 💛",
+ "date": "2026-11-29",
+ "title": "Sun Nov 29",
+ "tag": "Reset Sunday: create, build, teach 🌱",
+ "result": "Make something, move the Bank Game forward, and set up the week.",
+ "why": "A healthy, energized body, a romantic relationship, reaching millions with my music, and a deep connection with my Creator. 💛",
  "musts": [
   {
-   "label": "Hour of Power",
-   "domainId": "body"
+   "label": "Vocals",
+   "domainId": "music-creativity"
   },
   {
    "label": "Human Garage",
    "domainId": "body"
   },
   {
-   "label": "Vocals, gentle",
+   "label": "Creative block 9-10 AM",
    "domainId": "music-creativity"
   },
   {
-   "label": "Keep Shabbos 🕯️",
-   "domainId": "faith"
+   "label": "Income hour: Bank Game",
+   "domainId": "career"
   }
  ],
  "sections": [
@@ -31,7 +31,7 @@
     [
      "m0",
      "Morning",
-     "Hour of Power walk 🌅 (Ember)"
+     "Vocals 🎤 (Songbird)"
     ],
     [
      "m1",
@@ -40,13 +40,13 @@
     ],
     [
      "m2",
-     "Anytime",
-     "Vocals, gentle 🎤 (Songbird)"
+     "9:00 AM",
+     "Creative block: record a video or music take 🎬 (Songbird)"
     ],
     [
      "m3",
-     "All day",
-     "Keep Shabbos: rest and recharge 🕯️ (Candlelight)"
+     "11:45 AM",
+     "Income hour: Bank Game 🪙 (Teacher's Bell)"
     ]
    ]
   },
@@ -67,36 +67,56 @@
     ],
     [
      "s2",
-     "Midday",
-     "Shabbos meal with friends 🍞 (Warm Bread, Candlelight)"
+     "9:00 AM",
+     "Creative block 🎬 (Songbird)"
     ],
     [
      "s3",
-     "Afternoon",
-     "Rest or a nap when my body asks 😌 (Still Water)"
+     "10:00 AM",
+     "Weekly check-in with my coach bot ✅ (Still Water)"
     ],
     [
      "s4",
-     "Afternoon",
-     "10 minutes of Torah learning or a gratitude list 📖 (Candlelight)"
+     "10:30 AM",
+     "Build this week's lesson sheets in one batch 📄 (Teacher's Bell)"
     ],
     [
      "s5",
-     "Afternoon",
-     "Quality time with a friend and her little one 💛 (Warm Bread)"
+     "11:15 AM",
+     "Lunch 🥗 (Ember)"
     ],
     [
      "s6",
-     "5:14 PM",
-     "Havdalah 🕯️ (Candlelight)"
+     "11:45 AM",
+     "Income hour: Bank Game 🪙 (Teacher's Bell)"
     ],
     [
      "s7",
-     "Evening",
-     "Drive home, then one small win and relax ☕ (Teacher's Bell)"
+     "1:10 PM",
+     "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s8",
+     "1:45 PM",
+     "Lesson 🎹 (Teacher's Bell)"
+    ],
+    [
+     "s9",
+     "Afternoon",
+     "Quality time with a friend before she leaves 💛 (Warm Bread)"
+    ],
+    [
+     "s10",
+     "5:00 PM",
+     "Meal prep hour 🍗 (Ember)"
+    ],
+    [
+     "s11",
+     "Evening",
+     "Piano or guitar, 10 min 🎸 (Songbird)"
+    ],
+    [
+     "s12",
      "11:30 PM",
      "Lights out 😴 (Still Water)"
     ]
@@ -109,16 +129,11 @@
    "items": [
     [
      "l1",
-     "Sun",
-     "Walk, then a priorities sit-down 🗺️ (Teacher's Bell)"
+     "Mon",
+     "Gym: upper body 💪 (Ember)"
     ],
     [
      "l2",
-     "Sun",
-     "Quality time before a friend leaves that night 💛 (Warm Bread)"
-    ],
-    [
-     "l3",
      "Mon",
      "One phone call 📞 (Still Water)"
     ]
