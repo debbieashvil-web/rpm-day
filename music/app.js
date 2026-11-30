@@ -269,14 +269,15 @@
     var score = scoreDay(rec, ctx);
 
     $("todayLabel").textContent = prettyDate(parts);
-    $("pointsNow").textContent = score.total + " / " + score.cap;
+    var logged = ["voice", "piano", "guitar"].filter(function (t) { return rec[t]; }).length;
+    $("pointsNow").textContent = logged + " logged";
     var bonusLine = $("pointsMeta");
     if (ctx.mode === "full" && ctx.shabbat) {
-      bonusLine.textContent = "Shabbat · no points today";
+      bonusLine.textContent = "Practice tracking · rest day";
     } else if (score.bonus) {
-      bonusLine.textContent = "includes +" + score.bonus + " before noon";
+      bonusLine.textContent = "Practice tracking · before noon";
     } else {
-      bonusLine.textContent = "Songbird points";
+      bonusLine.textContent = "Practice tracking";
     }
 
     var lightBanner = $("shabbatLight");
@@ -288,12 +289,9 @@
     $("lessonCard").classList.toggle("hidden", hideLessons);
     $("tiredBtn").classList.toggle("hidden", false);
 
-    var voicePts = unitPoints("voice", rec, ctx);
-    var pianoPts = unitPoints("piano", rec, ctx);
-    var guitarPts = unitPoints("guitar", rec, ctx);
-    $("voicePts").textContent = voicePts + " pts";
-    $("pianoPts").textContent = pianoPts + " pts";
-    $("guitarPts").textContent = guitarPts + " pts";
+    $("voicePts").textContent = "";
+    $("pianoPts").textContent = "";
+    $("guitarPts").textContent = "";
 
     $("voiceDone").classList.toggle("on", !!rec.voice);
     $("voiceDone").setAttribute("aria-pressed", rec.voice ? "true" : "false");

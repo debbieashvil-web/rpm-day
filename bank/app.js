@@ -10,6 +10,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
   var ASSET = (me && me.getAttribute("data-asset")) || "";
   var SW_URL = me && me.getAttribute("data-sw");
   var CHECKS = "slb.planchecks.v1";
+  var MUSIC_CHECKS = "slb.musicchecks.v1";
 
   var L, ART, state, plan, week;
   var ui = {
@@ -69,44 +70,43 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     try { return JSON.parse(localStorage.getItem(CHECKS) || "{}"); } catch (e) { return {}; }
   }
   function writeChecks(map) { localStorage.setItem(CHECKS, JSON.stringify(map)); }
-  function awardsFor(label, domainId) {
-    var ids = [];
-    if (domainId && L.domain(domainId)) ids.push(domainId);
-    L.domainsInLabel(label).forEach(function (id) {
-      if (ids.indexOf(id) < 0) ids.push(id);
-    });
-    var out = [];
-    ids.forEach(function (id) {
-      var points = L.catalogPoints(id, label, SLB.byId);
-      if (points > 0) out.push({ domainId: id, points: points, label: L.coinLabel(id) });
-    });
-    return out;
+  function readMusicChecks() {
+    try { return JSON.parse(localStorage.getItem(MUSIC_CHECKS) || "{}"); } catch (e) { return {}; }
   }
+  function writeMusicChecks(map) { localStorage.setItem(MUSIC_CHECKS, JSON.stringify(map)); }
   function showLabel(label) {
     return String(label || "").replace(/\s*\(([^)]*)\)\s*$/, function (full, inner) {
       return L.domainsInLabel(inner).length ? "" : full;
     }).replace(/\s{2,}/g, " ").trim();
   }
+  /* Today and This Week rows are a checklist. weekItemAward stays empty, so a week row never scores. */
   function itemDomains(item) {
     if (String(item && item.id || "").indexOf("wk-") === 0) return L.weekItemAward(item);
-    return awardsFor(item.label, item.domainId);
+    return [];
   }
   function itemDone(day, item) {
-    if (itemDomains(item).length) return L.planItemOn(state, day, item.id);
     var bag = readChecks()[day] || {};
-    return !!bag[item.id];
+    if (Object.prototype.hasOwnProperty.call(bag, item.id)) return !!bag[item.id];
+    return L.planItemOn(state, day, item.id);
   }
   function toggleItem(day, item) {
-    var domains = itemDomains(item);
-    if (domains.length) {
-      commit(L.togglePlanItem(state, { id: item.id, day: day, label: showLabel(item.label), domains: domains }));
-      return;
-    }
+    itemDomains(item); /* week rows still ask, and the answer is never coins */
     var all = readChecks();
     all[day] = all[day] || {};
-    all[day][item.id] = !all[day][item.id];
-    if (!all[day][item.id]) delete all[day][item.id];
+    all[day][item.id] = !itemDone(day, item);
     writeChecks(all);
+    render();
+  }
+  function musicOn(day, tapId) {
+    var bag = readMusicChecks()[day] || {};
+    if (Object.prototype.hasOwnProperty.call(bag, tapId)) return !!bag[tapId];
+    return L.loggedToday(state, tapId, day).length > 0;
+  }
+  function toggleMusicCheck(day, tapId) {
+    var all = readMusicChecks();
+    all[day] = all[day] || {};
+    all[day][tapId] = !musicOn(day, tapId);
+    writeMusicChecks(all);
     render();
   }
   function prettyDate(key) {
@@ -168,35 +168,27 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     return rows;
   }
   function planButton(item, day) {
-    var domains = itemDomains(item);
     var on = itemDone(day, item);
-    var pts = 0;
-    domains.forEach(function (d) { pts += d.points; });
     var bits = [];
     if (item.time) bits.push(item.time);
-    domains.forEach(function (d) { bits.push(d.label); });
-    var html = '<button type="button" class="task' + (domains.length ? " has-art" : " has-box") + (on ? " on" : "") + '" data-plan-item="' + esc(item.id) + '" data-day="' + esc(day) + '" data-label="' + esc(item.label) + '" data-plan-domain="' + esc(item.domainId || "") + '">';
-    if (domains.length) html += miniArt(L.domain(domains[0].domainId));
-    else html += '<span class="box"></span>';
+    var html = '<button type="button" class="task has-box' + (on ? " on" : "") + '" data-plan-item="' + esc(item.id) + '" data-day="' + esc(day) + '" data-label="' + esc(item.label) + '" data-plan-domain="' + esc(item.domainId || "") + '">';
+    html += '<span class="box"></span>';
     html += "<b>" + esc(showLabel(item.label)) + "</b>";
-    html += '<span class="pts">' + (pts ? (on ? "✓ +" + pts : "+" + pts) : (on ? "✓" : "")) + "</span>";
+    html += '<span class="pts">' + (on ? "✓" : "") + "</span>";
     html += '<span class="tag">' + esc(bits.join(" · ")) + "</span></button>";
     return html;
   }
   function musicCard() {
     var day = L.dayKey(now());
-    var dom = L.domain("music-creativity");
     var html = '<section class="panel" data-music-card><p class="kicker">Music</p>';
     L.MUSIC_TAPS.forEach(function (tap) {
-      var on = L.loggedToday(state, tap.id, day).length > 0;
-      var blocked = !on && !L.musicTapFits(state, tap.id, day);
-      html += '<button type="button" class="task has-art' + (on ? " on" : "") + (blocked ? " full" : "") + '" data-music-tap="' + esc(tap.id) + '">';
-      html += miniArt(dom);
+      var on = musicOn(day, tap.id);
+      html += '<button type="button" class="task has-box' + (on ? " on" : "") + '" data-music-tap="' + esc(tap.id) + '">';
+      html += '<span class="box"></span>';
       html += "<b>" + esc(tap.label) + "</b>";
-      html += '<span class="pts">' + (on ? "✓ +" : "+") + tap.points + "</span>";
-      html += '<span class="tag">' + esc(blocked ? "Music full for today" : L.coinLabel(dom)) + "</span></button>";
+      html += '<span class="pts">' + (on ? "✓" : "") + "</span>";
+      html += '<span class="tag">Practice</span></button>';
     });
-    if (L.musicCapped(state, day)) html += '<p class="hint" data-music-full>Music full for today</p>';
     if (MUSIC_APP_URL) html += '<a class="applink" href="' + esc(MUSIC_APP_URL) + '">Open music app</a>';
     else html += '<a class="applink" href="#music-app" data-music-app>Open music app</a>';
     html += "</section>";
@@ -484,7 +476,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
       return;
     }
     if (el.hasAttribute("data-music-tap")) {
-      commit(L.toggleMusic(state, el.getAttribute("data-music-tap"), { day: day, source: "music" }));
+      toggleMusicCheck(day, el.getAttribute("data-music-tap"));
       return;
     }
     if (el.hasAttribute("data-task")) {

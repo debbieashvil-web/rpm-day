@@ -160,7 +160,6 @@
       "fill": 100,
       "meaning": "Shabbos, learning, prayer, and gratitude.",
       "tasks": [
-        {"id": "faith-shabbos", "label": "Kept Shabbos", "points": 50, "cadence": "weekly_or_occasional", "kind": "points", "note": "One tap after havdalah."},
         {"id": "faith-shabbos-prep", "label": "Friday Shabbos prep (cooking, cleaning, getting ready)", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
         {"id": "faith-shiur", "label": "Thursday night shiur", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
         {"id": "faith-shabbat-meal", "label": "Went to friends or community for a Shabbat meal", "points": 20, "cadence": "weekly_or_occasional", "kind": "points"},
