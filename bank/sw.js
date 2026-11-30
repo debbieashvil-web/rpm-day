@@ -1,5 +1,5 @@
 /* Offline cache for the bank app only. Scope is this folder. */
-var CACHE = "slb-static-v10";
+var CACHE = "slb-static-v11";
 var ASSETS = [
   "./",
   "./index.html",

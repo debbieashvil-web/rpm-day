@@ -34,9 +34,9 @@
 
   var TRACKS = { voice: "Voice", piano: "Piano", guitar: "Guitar", book1: "Book 1" };
 
-  /* Voice, piano, guitar, and tired-day voice. Each once a day.
-     Tired-day voice stands in for Voice that day.
-     An older Music done entry still counts toward the same daily cap. */
+  /* Voice, piano, guitar, and tired-day voice are a checklist.
+     Tapping them does not award coins. Songbird coins come from the Bank catalog.
+     An older Music done entry still counts toward the same daily total. */
   var MUSIC_CAP = 75;
   var MUSIC_LEGACY_ID = "music-done";
   var MUSIC_TAPS = [
@@ -268,43 +268,20 @@
     return musicPointsOn(state, day) > 0;
   }
 
+  /* Checklist only. Does not write a ledger row and does not undo one already saved. */
   function toggleMusic(state, tapId, opts) {
     opts = opts || {};
     var tap = musicTap(tapId);
     var day = opts.day || dayKey(new Date());
-    if (!tap) return { error: "tap", dropped: [] };
-    var existing = loggedToday(state, tap.id, day);
-    if (existing.length) {
-      existing.forEach(function (e) { e.undone = true; });
-      recompute(state);
-      return { removed: true, entry: existing[0], dropped: [], points: musicPointsOn(state, day), capped: musicCapped(state, day) };
-    }
-    if (!musicTapFits(state, tap.id, day)) {
-      return { capped: true, dropped: [], points: musicPointsOn(state, day) };
-    }
-    var cleared = "";
-    if (tap.pair) {
-      var pairEntries = loggedToday(state, tap.pair, day);
-      if (pairEntries.length) {
-        pairEntries.forEach(function (e) { e.undone = true; });
-        cleared = tap.pair;
-      }
-    }
-    var res = creditRaw(state, {
-      group: opts.group,
-      at: opts.at,
-      day: day,
-      domainId: "music-creativity",
-      taskId: tap.id,
-      label: tap.label,
-      points: tap.points,
-      kind: "points",
-      source: opts.source || "music"
-    });
-    res.cleared = cleared;
-    res.points = musicPointsOn(state, day);
-    res.capped = musicCapped(state, day);
-    return res;
+    if (!state || !tap) return { error: "tap", dropped: [] };
+    return {
+      checklist: true,
+      awarded: false,
+      dropped: [],
+      points: musicPointsOn(state, day),
+      capped: false,
+      entry: null
+    };
   }
 
   function toggleMust(state, task, opts) {
@@ -486,33 +463,6 @@
     return found;
   }
 
-  var PLAN_STOP = { with: 1, this: 1, that: 1, from: 1, your: 1, have: 1, been: 1, when: 1, just: 1, into: 1, over: 1, after: 1, before: 1, them: 1, they: 1, will: 1, each: 1, more: 1, than: 1, about: 1, once: 1, time: 1, today: 1, example: 1 };
-
-  function catalogPoints(domainId, label, byId) {
-    var text = String(label || "").toLowerCase();
-    var best = null;
-    var bestScore = 0;
-    var keys = Object.keys(byId || {});
-    var i;
-    for (i = 0; i < keys.length; i++) {
-      var task = byId[keys[i]];
-      if (!task || task.domainId !== domainId || task.kind === "bonus_coin") continue;
-      var words = String(task.label || "").toLowerCase().match(/[a-z][a-z']{3,}/g) || [];
-      var score = 0;
-      for (var w = 0; w < words.length; w++) {
-        if (PLAN_STOP[words[w]]) continue;
-        if (text.indexOf(words[w]) >= 0) score += words[w].length;
-      }
-      if (score > bestScore) { bestScore = score; best = task; }
-    }
-    if (best && bestScore >= 5) return best.points;
-    for (i = 0; i < keys.length; i++) {
-      var daily = byId[keys[i]];
-      if (daily && daily.domainId === domainId && daily.kind === "points" && daily.cadence === "daily") return daily.points;
-    }
-    return 0;
-  }
-
   function weekItemId(id) {
     return "wk-" + String(id == null ? "" : id);
   }
@@ -532,44 +482,12 @@
     });
   }
 
+  /* Checklist only. Does not write a ledger row and does not undo one already saved. */
   function togglePlanItem(state, spec) {
     spec = spec || {};
-    var day = spec.day || dayKey(new Date());
     var itemId = String(spec.id || "");
-    if (!itemId) return { error: "item", dropped: [] };
-    if (itemId.indexOf("wk-") === 0) return { skipped: true, dropped: [] };
-    var prefix = "plan:" + day + ":" + itemId + ":";
-    var existing = active(state).filter(function (e) {
-      return e.taskId && e.taskId.indexOf(prefix) === 0;
-    });
-    if (existing.length) {
-      existing.forEach(function (e) { e.undone = true; });
-      recompute(state);
-      return { removed: true, dropped: [] };
-    }
-    var domains = spec.domains || [];
-    if (!domains.length) return { skipped: true, dropped: [] };
-    var group = uid();
-    var dropped = [];
-    var entries = [];
-    domains.forEach(function (d) {
-      var pts = Math.round(Number(d.points));
-      if (!domain(d.domainId) || !(pts > 0)) return;
-      var res = creditRaw(state, {
-        group: group,
-        day: day,
-        at: spec.at,
-        domainId: d.domainId,
-        taskId: prefix + d.domainId,
-        label: spec.label || d.label || coinLabel(d.domainId),
-        points: pts,
-        kind: "points",
-        source: "plan"
-      });
-      if (res.entry) entries.push(res.entry);
-      dropped = dropped.concat(res.dropped || []);
-    });
-    return { entries: entries, entry: entries[0] || null, dropped: dropped };
+    if (!state || !itemId) return { error: "item", dropped: [] };
+    return { skipped: true, checklist: true, dropped: [], entries: [], entry: null };
   }
 
   function trackLabel(track) { return TRACKS[track] || track; }
@@ -847,7 +765,6 @@
     coinLabel: coinLabel,
     entryLabel: entryLabel,
     domainsInLabel: domainsInLabel,
-    catalogPoints: catalogPoints,
     weekItemId: weekItemId,
     weekMustAward: weekMustAward,
     weekItemAward: weekItemAward,

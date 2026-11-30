@@ -19,7 +19,7 @@ tasks.domains.forEach(function (d) {
   });
 });
 
-assert.strictEqual(count, 98, "task count");
+assert.strictEqual(count, 97, "task count");
 L.DOMAINS.forEach(function (d) {
   const fromFile = tasks.domains.find(function (x) { return x.id === d.id; });
   assert.ok(fromFile, d.id);
@@ -178,19 +178,46 @@ const ctx = { byId: byId, scoring: scoring };
   assert.strictEqual(L.creditVoiceTest(s, scoring, when).duplicate, true);
 }
 
-// Shabbos still logs once per week, and Saturday is not a quiet block.
+// Kept Shabbos is not a goal. The other Faith tasks stay.
+// An older Kept Shabbos ledger row still counts.
 {
+  assert.strictEqual(byId["faith-shabbos"], undefined);
+  const faith = tasks.domains.find(function (d) { return d.id === "faith"; });
+  assert.ok(faith);
+  assert.strictEqual(faith.tasks.some(function (t) { return t.id === "faith-shabbos" || t.label === "Kept Shabbos"; }), false);
+  ["faith-shabbos-prep", "faith-shiur", "faith-shabbat-meal", "faith-davening", "faith-torah", "faith-gratitude"].forEach(function (id) {
+    assert.ok(byId[id], id);
+  });
   const s = fresh();
   const sat = new Date(2026, 10, 21, 20, 0, 0);
   assert.strictEqual(L.shabbatQuiet(s, sat), false);
-  const res = L.logShabbos(s, byId["faith-shabbos"], sat);
-  assert.strictEqual(res.entry.points, 50);
-  assert.strictEqual(L.shabbatQuiet(s, sat), false);
-  assert.strictEqual(L.logShabbos(s, byId["faith-shabbos"], sat).duplicate, true);
+  s.entries.push({
+    id: "old-shabbos",
+    group: "gs",
+    at: "2026-11-21T20:00:00.000Z",
+    day: "2026-11-21",
+    domainId: "faith",
+    taskId: "faith-shabbos",
+    label: "Kept Shabbos",
+    points: 50,
+    kind: "points",
+    source: "shabbos",
+    coins: 0,
+    shabbosKey: "2026-11-21"
+  });
+  L.recompute(s);
+  assert.strictEqual(s.entries.length, 1);
+  assert.strictEqual(s.entries[0].points, 50);
+  assert.ok(!s.entries[0].undone);
   assert.strictEqual(s.meters.faith, 50);
+  const bank = L.toggleTask(s, byId["faith-davening"], { day: "2026-11-22", source: "task" });
+  assert.strictEqual(bank.entry.points, 10);
+  assert.strictEqual(s.meters.faith, 60);
+  assert.strictEqual(s.entries[0].taskId, "faith-shabbos");
+  assert.ok(!s.entries[0].undone);
 }
 
-// A plan check awards the named coin once. Uncheck and recheck does not double it.
+// A plan check awards nothing. An older plan award stays and still counts.
 {
   function same(a, b) { assert.deepStrictEqual(a.slice().sort(), b.slice().sort()); }
   same(L.domainsInLabel("Grocery run (Ember, Oak)"), ["body", "resilience"]);
@@ -202,41 +229,89 @@ const ctx = { byId: byId, scoring: scoring };
   assert.deepStrictEqual(L.domainsInLabel("A kind note (Warm Bread)"), ["kindness-connection"]);
   assert.deepStrictEqual(L.domainsInLabel("Protein lunch"), []);
   assert.strictEqual(L.coinLabel("resilience"), "Resilience · The Oak");
-  assert.strictEqual(L.catalogPoints("body", "Hour of Power walk (Ember)", byId), 25);
-  assert.strictEqual(L.catalogPoints("body", "Human Garage (Ember)", byId), 20);
-  assert.strictEqual(L.catalogPoints("music-creativity", "Vocals (Songbird)", byId), 25);
-  assert.strictEqual(L.catalogPoints("career", "Bank Game block (Teacher's Bell)", byId), 30);
-  assert.strictEqual(L.catalogPoints("resilience", "Grocery run and one phone call (Oak)", byId), 30);
+  assert.strictEqual(L.catalogPoints, undefined);
   const s = fresh();
+  const day = "2026-11-21";
   const domains = [
     { domainId: "body", points: 25, label: "Body · The Ember" },
     { domainId: "resilience", points: 30, label: "Resilience · The Oak" }
   ];
-  L.togglePlanItem(s, { id: "s7", day: "2026-11-21", label: "Grocery run", domains: domains });
+  s.entries.push({
+    id: "old-plan",
+    group: "gp",
+    at: "2026-11-21T15:00:00.000Z",
+    day: day,
+    domainId: "body",
+    taskId: "plan:" + day + ":s7:body",
+    label: "Grocery run",
+    points: 25,
+    kind: "points",
+    source: "plan",
+    coins: 0,
+    shabbosKey: ""
+  });
+  L.recompute(s);
   assert.strictEqual(s.meters.body, 25);
-  assert.strictEqual(s.meters.resilience, 30);
-  assert.strictEqual(L.planItemOn(s, "2026-11-21", "s7"), true);
-  const off = L.togglePlanItem(s, { id: "s7", day: "2026-11-21", domains: domains });
-  assert.strictEqual(off.removed, true);
-  assert.strictEqual(s.meters.body, 0);
-  assert.strictEqual(s.meters.resilience, 0);
-  L.togglePlanItem(s, { id: "s7", day: "2026-11-21", domains: domains });
+  assert.strictEqual(L.planItemOn(s, day, "s7"), true);
+  const again = L.togglePlanItem(s, { id: "s7", day: day, label: "Grocery run", domains: domains });
+  assert.strictEqual(again.skipped, true);
+  assert.deepStrictEqual(again.dropped, []);
+  assert.strictEqual(again.entry, null);
+  assert.strictEqual(s.entries.length, 1);
+  assert.strictEqual(s.entries[0].points, 25);
+  assert.ok(!s.entries[0].undone);
   assert.strictEqual(s.meters.body, 25);
-  assert.strictEqual(s.meters.resilience, 30);
-  assert.strictEqual(L.active(s).filter(function (e) { return e.taskId.indexOf("plan:2026-11-21:s7:") === 0; }).length, 2);
+  const must = L.togglePlanItem(s, {
+    id: "must-0",
+    day: day,
+    label: "Vocals",
+    domains: [{ domainId: "music-creativity", points: 25, label: "Music & Creativity · The Songbird" }]
+  });
+  assert.strictEqual(must.skipped, true);
+  assert.strictEqual(s.meters["music-creativity"] || 0, 0);
+  assert.strictEqual(s.entries.length, 1);
+  const later = L.togglePlanItem(s, {
+    id: "l1",
+    day: day,
+    label: "Low-impact cardio + Shabbos prep",
+    domains: [
+      { domainId: "body", points: 40, label: "Body · The Ember" },
+      { domainId: "faith", points: 25, label: "Faith · Candlelight" }
+    ]
+  });
+  assert.strictEqual(later.checklist, true);
+  assert.strictEqual(s.meters.body, 25);
+  assert.strictEqual(s.meters.faith || 0, 0);
+  assert.strictEqual(s.entries.length, 1);
 }
 
-// Today's s5 and This Week's s5 share a date, and their done-state stays apart.
+// Today's s5 and This Week's s5 keep separate ids, and neither check awards coins.
 {
   const s = fresh();
   const day = "2026-11-22";
   const domains = [{ domainId: "music-creativity", points: 25, label: "Music & Creativity · The Songbird" }];
   assert.strictEqual(L.weekItemId("s5"), "wk-s5");
   assert.notStrictEqual(L.weekItemId("s5"), "s5");
-  L.togglePlanItem(s, { id: "s5", day: day, label: "Vocals", domains: domains });
+  s.entries.push({
+    id: "old-s5",
+    group: "gs5",
+    at: "2026-11-22T15:00:00.000Z",
+    day: day,
+    domainId: "music-creativity",
+    taskId: "plan:" + day + ":s5:music-creativity",
+    label: "Vocals",
+    points: 25,
+    kind: "points",
+    source: "plan",
+    coins: 0,
+    shabbosKey: ""
+  });
+  L.recompute(s);
   assert.strictEqual(L.planItemOn(s, day, "s5"), true);
   assert.strictEqual(L.planItemOn(s, day, L.weekItemId("s5")), false);
   assert.strictEqual(s.meters["music-creativity"], 25);
+  const today = L.togglePlanItem(s, { id: "s5", day: day, label: "Vocals", domains: domains });
+  assert.strictEqual(today.skipped, true);
   const res = L.togglePlanItem(s, {
     id: L.weekItemId("s5"),
     day: day,
@@ -244,11 +319,14 @@ const ctx = { byId: byId, scoring: scoring };
     domains: [{ domainId: "career", points: 20, label: "Career · The Teacher's Bell" }]
   });
   assert.deepStrictEqual(res.dropped, []);
+  assert.strictEqual(res.entry, null);
   assert.strictEqual(L.planItemOn(s, day, "s5"), true);
   assert.strictEqual(L.planItemOn(s, day, "wk-s5"), false);
   assert.strictEqual(s.meters["music-creativity"], 25);
   assert.strictEqual(s.meters.career || 0, 0);
   assert.strictEqual(s.banked.length, 0);
+  assert.strictEqual(s.entries.length, 1);
+  assert.ok(!s.entries[0].undone);
   assert.strictEqual(L.active(s).filter(function (e) { return e.taskId.indexOf("plan:" + day + ":s5:") === 0; }).length, 1);
   assert.strictEqual(L.active(s).filter(function (e) { return e.taskId.indexOf("plan:" + day + ":wk-s5:") === 0; }).length, 0);
 }
@@ -288,107 +366,83 @@ const ctx = { byId: byId, scoring: scoring };
   assert.strictEqual(s.banked.length, 0);
 }
 
-// Each music tap is once per day, including Saturday, and a second tap un-taps.
-// A quiet next day leaves the points where they are.
+// The music card awards nothing. A Bank catalog tap still awards Songbird coins.
 {
   const s = fresh();
   const sat = new Date(2026, 10, 21, 11, 0, 0);
   const day = "2026-11-21";
   assert.strictEqual(L.isMusicBlackout(sat, scoring), false);
   assert.strictEqual(L.shabbatQuiet(s, sat), false);
-  assert.deepStrictEqual(L.MUSIC_TAPS.map(function (t) { return [t.id, t.label, t.points]; }), [
-    ["music-voice", "Voice", 35],
-    ["music-piano", "Piano", 25],
-    ["music-guitar", "Guitar", 25],
-    ["music-tired-voice", "Tired-day voice", 15]
+  assert.deepStrictEqual(L.MUSIC_TAPS.map(function (t) { return [t.id, t.label]; }), [
+    ["music-voice", "Voice"],
+    ["music-piano", "Piano"],
+    ["music-guitar", "Guitar"],
+    ["music-tired-voice", "Tired-day voice"]
   ]);
-  assert.strictEqual(L.MUSIC_CAP, 75);
-  const voice = L.toggleMusic(s, "music-voice", { day: day, at: sat.toISOString() });
-  assert.strictEqual(voice.entry.domainId, "music-creativity");
-  assert.strictEqual(voice.entry.points, 35);
-  assert.strictEqual(L.coinLabel(voice.entry.domainId), "Music & Creativity · The Songbird");
-  assert.strictEqual(s.meters["music-creativity"], 35);
-  const off = L.toggleMusic(s, "music-voice", { day: day });
-  assert.strictEqual(off.removed, true);
-  assert.strictEqual(s.meters["music-creativity"], 0);
-  assert.strictEqual(s.entries.filter(function (e) { return e.taskId === "music-voice" && e.undone; })[0].points, 35);
+  const before = JSON.stringify(s.entries);
+  const metersBefore = JSON.stringify(s.meters);
+  ["music-voice", "music-piano", "music-guitar", "music-tired-voice"].forEach(function (id) {
+    const res = L.toggleMusic(s, id, { day: day, at: sat.toISOString(), source: "music" });
+    assert.strictEqual(res.checklist, true);
+    assert.strictEqual(res.awarded, false);
+    assert.strictEqual(res.entry, null);
+    assert.deepStrictEqual(res.dropped, []);
+  });
   L.toggleMusic(s, "music-voice", { day: day });
-  L.toggleMusic(s, "music-piano", { day: day });
-  L.toggleMusic(s, "music-piano", { day: day });
-  L.toggleMusic(s, "music-piano", { day: day });
-  assert.strictEqual(L.active(s).filter(function (e) { return e.day === day && e.taskId === "music-voice"; }).length, 1);
-  assert.strictEqual(L.active(s).filter(function (e) { return e.day === day && e.taskId === "music-piano"; }).length, 1);
-  assert.strictEqual(L.musicPointsOn(s, day), 60);
-  const next = "2026-11-22";
-  assert.strictEqual(L.musicPointsOn(s, next), 0);
-  assert.strictEqual(s.meters["music-creativity"], 60);
-  L.toggleMusic(s, "music-guitar", { day: next });
-  L.toggleMusic(s, "music-guitar", { day: next });
-  assert.strictEqual(L.loggedToday(s, "music-guitar", next).length, 0);
-  L.toggleMusic(s, "music-guitar", { day: next });
-  assert.strictEqual(L.active(s).filter(function (e) { return e.day === next && e.taskId === "music-guitar"; }).length, 1);
-  assert.strictEqual(L.loggedToday(s, "music-guitar", day).length, 0);
-  const third = "2026-11-23";
-  L.toggleMusic(s, "music-tired-voice", { day: third });
-  L.toggleMusic(s, "music-tired-voice", { day: third });
-  L.toggleMusic(s, "music-tired-voice", { day: third });
-  assert.strictEqual(L.active(s).filter(function (e) { return e.day === third && e.taskId === "music-tired-voice"; }).length, 1);
-  assert.strictEqual(L.musicPointsOn(s, third), 15);
-  assert.strictEqual(s.meters["music-creativity"], 0);
-  assert.strictEqual(s.banked.filter(function (c) { return c.domainId === "music-creativity"; }).length, 1);
+  L.toggleMusic(s, "music-piano", { day: "2026-11-22" });
+  L.toggleMusic(s, "music-tired-voice", { day: "2026-11-23" });
+  assert.strictEqual(JSON.stringify(s.entries), before);
+  assert.strictEqual(JSON.stringify(s.meters), metersBefore);
+  assert.strictEqual(s.meters["music-creativity"] || 0, 0);
+  assert.strictEqual(s.banked.length, 0);
+  const vocals = L.toggleTask(s, byId["mus-vocals"], { day: day, source: "task" });
+  assert.strictEqual(vocals.entry.points, 25);
+  assert.strictEqual(vocals.entry.taskId, "mus-vocals");
+  assert.strictEqual(s.meters["music-creativity"], 25);
+  const instrument = L.toggleTask(s, byId["mus-instrument"], { day: day, source: "task" });
+  assert.strictEqual(instrument.entry.points, 25);
+  assert.strictEqual(s.meters["music-creativity"], 50);
+  L.toggleMusic(s, "music-voice", { day: day });
+  L.toggleMusic(s, "music-guitar", { day: day });
+  assert.strictEqual(s.meters["music-creativity"], 50);
+  assert.strictEqual(L.active(s).filter(function (e) {
+    return e.taskId === "music-voice" || e.taskId === "music-guitar";
+  }).length, 0);
   assert.notStrictEqual(35, byId["mus-vocals"].points);
 }
 
-// Tired-day voice replaces Voice that day. The two never both count.
+// A music-card tap does not undo an older music ledger row.
 {
   const s = fresh();
   const day = "2026-11-21";
-  L.toggleMusic(s, "music-voice", { day: day });
-  L.toggleMusic(s, "music-piano", { day: day });
+  s.entries.push({
+    id: "old-voice",
+    group: "gv",
+    at: "2026-11-21T11:00:00.000Z",
+    day: day,
+    domainId: "music-creativity",
+    taskId: "music-voice",
+    label: "Voice",
+    points: 35,
+    kind: "points",
+    source: "music",
+    coins: 0,
+    shabbosKey: ""
+  });
+  L.recompute(s);
+  assert.strictEqual(s.meters["music-creativity"], 35);
+  const off = L.toggleMusic(s, "music-voice", { day: day });
+  assert.strictEqual(off.awarded, false);
+  assert.ok(!off.removed);
+  assert.strictEqual(s.entries.length, 1);
+  assert.ok(!s.entries[0].undone);
+  assert.strictEqual(s.entries[0].points, 35);
+  assert.strictEqual(s.meters["music-creativity"], 35);
   const tired = L.toggleMusic(s, "music-tired-voice", { day: day });
-  assert.strictEqual(tired.cleared, "music-voice");
-  assert.strictEqual(L.loggedToday(s, "music-voice", day).length, 0);
-  assert.strictEqual(L.loggedToday(s, "music-tired-voice", day).length, 1);
-  assert.strictEqual(L.loggedToday(s, "music-piano", day).length, 1);
-  assert.strictEqual(L.musicPointsOn(s, day), 15 + 25);
-  const back = L.toggleMusic(s, "music-voice", { day: day });
-  assert.strictEqual(back.cleared, "music-tired-voice");
-  assert.strictEqual(L.loggedToday(s, "music-tired-voice", day).length, 0);
+  assert.strictEqual(tired.entry, null);
   assert.strictEqual(L.loggedToday(s, "music-voice", day).length, 1);
-  assert.strictEqual(L.musicPointsOn(s, day), 35 + 25);
-  assert.strictEqual(L.active(s).filter(function (e) {
-    return e.day === day && (e.taskId === "music-voice" || e.taskId === "music-tired-voice");
-  }).length, 1);
-}
-
-// Music taps stop at 75 for the day. Voice plus both instruments is 85, so that third tap is refused.
-{
-  const s = fresh();
-  const day = "2026-11-21";
-  L.toggleMusic(s, "music-voice", { day: day });
-  L.toggleMusic(s, "music-piano", { day: day });
-  assert.strictEqual(L.musicPointsOn(s, day), 60);
-  assert.strictEqual(L.musicTapFits(s, "music-guitar", day), false);
-  assert.strictEqual(L.musicCapped(s, day), false);
-  const guitar = L.toggleMusic(s, "music-guitar", { day: day });
-  assert.strictEqual(guitar.capped, true);
-  assert.strictEqual(L.loggedToday(s, "music-guitar", day).length, 0);
-  assert.strictEqual(L.musicPointsOn(s, day), 60);
-  assert.strictEqual(s.meters["music-creativity"], 60);
-  L.toggleMusic(s, "music-piano", { day: day });
-  const guitarOn = L.toggleMusic(s, "music-guitar", { day: day });
-  assert.ok(!guitarOn.capped);
-  assert.strictEqual(L.musicPointsOn(s, day), 60);
-  L.toggleMusic(s, "music-tired-voice", { day: day });
-  L.toggleMusic(s, "music-piano", { day: day });
-  assert.strictEqual(L.musicPointsOn(s, day), 15 + 25 + 25);
-  assert.strictEqual(L.musicCapped(s, day), true);
-  const voiceBlocked = L.toggleMusic(s, "music-voice", { day: day });
-  assert.strictEqual(voiceBlocked.capped, true);
-  assert.strictEqual(L.loggedToday(s, "music-tired-voice", day).length, 1);
-  assert.strictEqual(L.loggedToday(s, "music-voice", day).length, 0);
-  assert.strictEqual(L.musicPointsOn(s, day), 65);
-  assert.strictEqual(s.meters["music-creativity"], 65);
+  assert.strictEqual(L.loggedToday(s, "music-tired-voice", day).length, 0);
+  assert.strictEqual(s.meters["music-creativity"], 35);
 }
 
 // An older Music done 35 entry is kept as it was, and it still counts.
@@ -433,11 +487,12 @@ const ctx = { byId: byId, scoring: scoring };
   assert.strictEqual(L.musicPointsOn(loaded, day), 35);
   assert.strictEqual(L.loggedToday(loaded, "music-voice", day).length, 0);
   L.toggleMusic(loaded, "music-voice", { day: day });
-  assert.strictEqual(L.musicPointsOn(loaded, day), 70);
-  assert.strictEqual(loaded.meters["music-creativity"], 70);
+  assert.strictEqual(L.musicPointsOn(loaded, day), 35);
+  assert.strictEqual(loaded.meters["music-creativity"], 35);
   const piano = L.toggleMusic(loaded, "music-piano", { day: day });
-  assert.strictEqual(piano.capped, true);
-  assert.strictEqual(L.musicPointsOn(loaded, day), 70);
+  assert.strictEqual(piano.awarded, false);
+  assert.strictEqual(piano.entry, null);
+  assert.strictEqual(L.musicPointsOn(loaded, day), 35);
   assert.strictEqual(loaded.entries[0].taskId, "music-done");
   assert.strictEqual(loaded.entries[0].points, 35);
   assert.strictEqual(loaded.entries[0].label, "Music done");
@@ -445,18 +500,20 @@ const ctx = { byId: byId, scoring: scoring };
   L.toggleMusic(loaded, "music-voice", { day: day });
   L.toggleMusic(loaded, "music-tired-voice", { day: day });
   L.toggleMusic(loaded, "music-piano", { day: day });
-  assert.strictEqual(L.musicPointsOn(loaded, day), 75);
-  assert.strictEqual(L.musicCapped(loaded, day), true);
+  assert.strictEqual(L.musicPointsOn(loaded, day), 35);
+  assert.strictEqual(loaded.entries.length, 2);
   const guitar = L.toggleMusic(loaded, "music-guitar", { day: day });
-  assert.strictEqual(guitar.capped, true);
-  assert.strictEqual(L.musicPointsOn(loaded, day), 75);
-  assert.strictEqual(loaded.meters["music-creativity"], 75);
+  assert.strictEqual(guitar.checklist, true);
+  assert.strictEqual(L.musicPointsOn(loaded, day), 35);
+  assert.strictEqual(loaded.meters["music-creativity"], 35);
   assert.strictEqual(loaded.meters.home, 10);
+  assert.ok(!loaded.entries[0].undone);
+  assert.ok(!loaded.entries[1].undone);
   const back = L.importBundle(L.exportBundle(loaded));
   assert.strictEqual(back.ok, true);
   assert.strictEqual(back.state.entries[0].taskId, "music-done");
   assert.strictEqual(back.state.entries[0].points, 35);
-  assert.strictEqual(back.state.meters["music-creativity"], 75);
+  assert.strictEqual(back.state.meters["music-creativity"], 35);
 }
 
 // A live slb.v1 save keeps its ledger, points, and banked coins.
@@ -592,7 +649,21 @@ const ctx = { byId: byId, scoring: scoring };
   assert.ok(bankApp.indexOf("Open music app") >= 0);
   assert.ok(bankApp.indexOf("data-music-tap") >= 0);
   assert.ok(bankApp.indexOf("L.MUSIC_TAPS") >= 0);
-  assert.ok(bankApp.indexOf("Music full for today") >= 0);
+  assert.strictEqual(bankApp.indexOf("Music full for today"), -1);
+  assert.strictEqual(bankApp.indexOf("catalogPoints"), -1);
+  assert.strictEqual(bankApp.indexOf("L.togglePlanItem"), -1);
+  assert.strictEqual(bankApp.indexOf("L.toggleMusic"), -1);
+  const planButtonSrc = bankApp.slice(bankApp.indexOf("function planButton"), bankApp.indexOf("function musicCard"));
+  assert.ok(planButtonSrc.indexOf("function planButton") === 0);
+  assert.strictEqual(planButtonSrc.indexOf("✓ +"), -1);
+  assert.strictEqual(planButtonSrc.indexOf('"+'), -1);
+  assert.ok(planButtonSrc.indexOf('on ? "✓" : ""') >= 0);
+  const musicCardSrc = bankApp.slice(bankApp.indexOf("function musicCard"), bankApp.indexOf("function renderToday"));
+  assert.strictEqual(musicCardSrc.indexOf("✓ +"), -1);
+  assert.strictEqual(musicCardSrc.indexOf("tap.points"), -1);
+  assert.strictEqual(musicCardSrc.indexOf("Music full"), -1);
+  assert.ok(musicCardSrc.indexOf("Practice") >= 0);
+  assert.ok(musicCardSrc.indexOf('on ? "✓" : ""') >= 0);
   assert.strictEqual(bankApp.indexOf("data-music-done"), -1);
   assert.strictEqual(bankApp.indexOf("MUSIC_DONE_POINTS"), -1);
   const browserJs = fs.readFileSync(path.join(__dirname, "browser.js"), "utf8");
@@ -636,7 +707,8 @@ const ctx = { byId: byId, scoring: scoring };
     assert.strictEqual(JSON.stringify(weekFile).indexOf(name), -1, name);
   });
   const sw = fs.readFileSync(path.join(__dirname, "sw.js"), "utf8");
-  assert.ok(sw.indexOf("slb-static-v10") >= 0);
+  assert.ok(sw.indexOf("slb-static-v11") >= 0);
+  assert.strictEqual(sw.indexOf("slb-static-v10"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v9"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v8"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v7"), -1);

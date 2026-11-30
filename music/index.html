@@ -24,8 +24,8 @@
         </div>
       </div>
       <div class="points-pill" aria-live="polite">
-        <b id="pointsNow">0 / 75</b>
-        <span id="pointsMeta">Songbird points</span>
+        <b id="pointsNow">0 logged</b>
+        <span id="pointsMeta">Practice tracking</span>
       </div>
     </header>
 
@@ -33,13 +33,13 @@
       Shabbat rest — just the morning voice ritual today. No lessons, no pressure.
     </div>
     <div id="shabbatFull" class="banner full hidden">
-      Shabbat rest — practice if you want. No points today, and no penalties.
+      Shabbat rest — practice if you want. Nothing is added, and nothing is taken away.
     </div>
 
     <!-- 1. Today: Voice -->
     <section class="card" id="voiceCard" data-section="voice">
       <p class="kicker teal">Today</p>
-      <h2>Voice <span class="pts" id="voicePts">35 pts</span></h2>
+      <h2>Voice <span class="pts" id="voicePts"></span></h2>
       <p class="goal">Pick the 5-minute or the full follow-along (about 14–15 min), then check Voice done.</p>
       <div class="choice" role="group" aria-label="Voice routine length">
         <button type="button" data-voice-choice="five" aria-pressed="true">5-minute</button>
@@ -66,7 +66,7 @@
 
       <div class="split">
         <div class="instrument">
-          <h3>Piano <span class="pts" id="pianoPts">25 pts</span></h3>
+          <h3>Piano <span class="pts" id="pianoPts"></span></h3>
           <div class="vid">
             <span class="vid-label" id="pianoVidLabel">Lesson 1 · Piano</span>
             <video id="pianoVideo" controls playsinline preload="metadata" src="media/lesson1_piano_v3.mp4"></video>
@@ -74,7 +74,7 @@
           <button type="button" class="done-btn orange" id="pianoDone" aria-pressed="false">Piano done</button>
         </div>
         <div class="instrument">
-          <h3>Guitar <span class="pts" id="guitarPts">25 pts</span></h3>
+          <h3>Guitar <span class="pts" id="guitarPts"></span></h3>
           <div class="vid">
             <span class="vid-label" id="guitarVidLabel">Lesson 1 · Guitar</span>
             <video id="guitarVideo" controls playsinline preload="metadata" src="media/lesson1_guitar_v3.mp4"></video>
@@ -136,8 +136,7 @@
       <summary>Voice test history</summary>
       <div class="fold-body">
         <div class="empty" id="voiceTestEmpty">
-          No tests saved yet. Weekly voice tests will show up here
-          (25 Songbird points when one is logged).
+          No tests saved yet. Weekly voice tests will show up here.
         </div>
       </div>
     </details>
