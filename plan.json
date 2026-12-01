@@ -1,8 +1,8 @@
 {
- "date": "2026-11-30",
- "title": "Mon Nov 30",
- "tag": "Gentle recovery Monday: rest, heal, small wins 🌿",
- "result": "Get better, keep the streak alive with 10-minute versions, and protect my creative and income time.",
+ "date": "2026-12-01",
+ "title": "Tue Dec 1",
+ "tag": "Back in motion Tuesday: legs, voice, and one brave income step 💪",
+ "result": "Ease back into training, keep the vocals streak, and protect my income and creative time.",
  "why": "A healthy, energized body, a romantic relationship, reaching millions with my music, and a deep connection with my Creator. 💛",
  "musts": [
   {
@@ -10,7 +10,7 @@
    "domainId": "music-creativity"
   },
   {
-   "label": "Human Garage (gentle)",
+   "label": "Human Garage + lower-body gym (easy if still recovering)",
    "domainId": "body"
   },
   {
@@ -35,17 +35,17 @@
     ],
     [
      "m1",
-     "Morning",
-     "Human Garage, gentle 💪 (Ember)"
+     "9:00 AM",
+     "Human Garage + lower-body gym 💪 (Ember)"
     ],
     [
      "m2",
-     "12:30 PM",
+     "2:00 PM",
      "Income hour: Bank Game 🪙 (Teacher's Bell)"
     ],
     [
      "m3",
-     "3:00 PM",
+     "3:30 PM",
      "Creative block, 45 min 🎬 (Songbird)"
     ]
    ]
@@ -57,48 +57,48 @@
    "items": [
     [
      "s0",
-     "Morning",
-     "Sleep in a little and rest 😴 (Still Water)"
+     "7:30 AM",
+     "Hour of Power walk 🌅 (Ember)"
     ],
     [
      "s1",
-     "Morning",
-     "Hour of Power, easy walk or seated if still sick 🌅 (Ember)"
-    ],
-    [
-     "s2",
-     "Morning",
-     "Human Garage, gentle 💪 (Ember)"
-    ],
-    [
-     "s3",
-     "Morning",
+     "8:30 AM",
      "Vocals 🎤 (Songbird)"
     ],
     [
+     "s2",
+     "9:00 AM",
+     "Human Garage + lower-body gym 💪 (Ember)"
+    ],
+    [
+     "s3",
+     "10:35 AM",
+     "One phone call 📞 (Still Water)"
+    ],
+    [
      "s4",
-     "11:00 AM",
-     "Gym: upper body, only if I feel okay 💪 (Ember)"
+     "12:30 PM",
+     "Appointment 📅 (Still Water)"
     ],
     [
      "s5",
-     "12:00 PM",
+     "1:30 PM",
      "Lunch 🥗 (Ember)"
     ],
     [
      "s6",
-     "12:30 PM",
+     "2:00 PM",
      "Income hour: Bank Game 🪙 (Teacher's Bell)"
     ],
     [
      "s7",
-     "2:00 PM",
-     "One phone call 📞 (Still Water)"
+     "3:30 PM",
+     "Creative block, 45 min 🎬 (Songbird)"
     ],
     [
      "s8",
-     "3:00 PM",
-     "Creative block, 45 min 🎬 (Songbird)"
+     "5:00 PM",
+     "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s9",
@@ -124,11 +124,16 @@
    "items": [
     [
      "l1",
-     "Tue",
-     "Appointment 📅 (Still Water)"
+     "Wed",
+     "Appointment + paperwork 📅 (Still Water)"
     ],
     [
      "l2",
+     "Thu",
+     "Appointment 📅 (Still Water)"
+    ],
+    [
+     "l3",
      "This week",
      "Two real connections 💛 (Warm Bread)"
     ]
