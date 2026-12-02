@@ -66,7 +66,7 @@ h1 {
   line-height: 1.4;
   color: var(--muted);
 }
-main { flex: 1; padding: 6px 18px 22px; }
+main { flex: 1; padding: 6px 18px calc(84px + env(safe-area-inset-bottom)); }
 .tabs {
   position: sticky;
   bottom: 0;
@@ -91,6 +91,8 @@ main { flex: 1; padding: 6px 18px 22px; }
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
+.tabs.solo { grid-template-columns: 1fr; }
+.tabs button[hidden] { display: none; }
 .tabs button[aria-selected="true"] { color: var(--accent); }
 .tabs button[aria-selected="true"]::after {
   content: "";
@@ -389,6 +391,40 @@ textarea.field { min-height: 72px; resize: vertical; }
 .kept .sub, .kept .when { display: block; font-size: 11px; color: var(--muted-2); line-height: 1.25; }
 .kept .when { margin-top: 2px; }
 .check { display: flex; gap: 8px; align-items: center; min-height: 44px; color: var(--ink-2); }
+.edit-jump { margin: 0 0 2px; }
+.textlink {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 32px;
+  color: var(--accent);
+  font-family: var(--head);
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.edit-row:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.edit-actions { display: flex; gap: 8px; align-items: center; }
+.edit-actions .field { flex: 1; margin: 0; min-width: 0; }
+.edit-actions .stamp,
+.edit-actions .ghost {
+  width: auto;
+  margin-top: 0;
+  padding: 0 14px;
+  flex: 0 0 auto;
+}
+.edit-actions .whole {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
 .undo[hidden], .veil[hidden] { display: none; }
 .undo { margin: 0 18px 8px; }
 .undo button {

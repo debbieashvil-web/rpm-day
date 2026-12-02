@@ -1,0 +1,189 @@
+{
+  "game": "The Self Love Bank",
+  "version": 1,
+  "house_rules": [
+    "One task, one domain.",
+    "Points roll over into the next coin.",
+    "A quiet day changes nothing.",
+    "A step counts the same as a finish."
+  ],
+  "domains": [
+    {
+      "id": "resilience",
+      "name": "Resilience",
+      "coin": "The Oak",
+      "fill": 200,
+      "meaning": "Things that cost courage.",
+      "tasks": [
+        {"id": "g-oak-hard-call", "label": "Made a hard call I'd been putting off", "points": 40, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-hard-admin", "label": "Handled a hard admin or legal task", "points": 50, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-short-sleep", "label": "Showed up on a short-sleep day and did at least one thing", "points": 30, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-comeback", "label": "Came back to my routine after a break, with no guilt", "points": 40, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-asked-help", "label": "Asked for help", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-put-out", "label": "Put myself out there (talked to someone new, joined in, spoke up)", "points": 30, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-no", "label": "Let a \"no\" land and stayed okay", "points": 40, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-dreading", "label": "Did something I was dreading", "points": 30, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-boundary", "label": "Set a boundary kindly", "points": 30, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-paused", "label": "Felt a strong feeling and paused before acting on it", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-oak-step", "label": "Took a step on an unfinished job I'd been avoiding", "points": 20, "cadence": "progress", "kind": "points", "repeat": true}
+      ]
+    },
+    {
+      "id": "body",
+      "name": "Body",
+      "coin": "The Ember",
+      "fill": 150,
+      "meaning": "Moving, fueling, and resting.",
+      "tasks": [
+        {"id": "g-body-move", "label": "Moved my body for 20 minutes", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-strength", "label": "Strength or workout session", "points": 50, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-cardio", "label": "A longer walk or cardio session", "points": 40, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-stretch", "label": "Stretched for a few minutes", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-water", "label": "Drank enough water", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-breakfast", "label": "Ate a real breakfast", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-meal", "label": "Ate a solid, satisfying meal", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-log", "label": "Logged what I ate, without judging the numbers", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-walk", "label": "Took a walk or got my steps in", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-cook", "label": "Cooked or prepped a healthy meal for myself", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-recovery", "label": "Gave my body a recovery day, on purpose", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-body-milestone", "label": "A body milestone I set for myself", "points": 1, "cadence": "progress", "kind": "bonus_coin", "repeat": true, "note": "One coin."}
+      ]
+    },
+    {
+      "id": "finances",
+      "name": "Finances",
+      "coin": "The Copper Key",
+      "fill": 150,
+      "meaning": "Bills, saving, and money choices.",
+      "tasks": [
+        {"id": "g-fin-budget", "label": "Checked my budget or balances (10 minutes counts)", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-bill", "label": "Paid a bill on time", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-statement", "label": "Looked over a recent purchase or statement", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-extra", "label": "Made an extra payment toward a debt or bill, any amount", "points": 40, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-pause", "label": "Used a 24-hour pause before a small charge or signup", "points": 20, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-cancel", "label": "Canceled an unused subscription or trial", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-savings", "label": "Put money into savings", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-savings-start", "label": "Opened a savings account, or started a savings habit", "points": 50, "cadence": "weekly_or_occasional", "kind": "points", "note": "Once."},
+        {"id": "g-fin-admin", "label": "Handled a money admin task I'd been putting off", "points": 30, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-learn", "label": "Spent 10 minutes learning about money", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-fin-goal", "label": "Took a step on a money or housing goal", "points": 20, "cadence": "progress", "kind": "points", "repeat": true},
+        {"id": "g-fin-debt", "label": "Paid off a debt completely", "points": 1, "cadence": "progress", "kind": "bonus_coin", "repeat": true, "note": "One coin."}
+      ]
+    },
+    {
+      "id": "career",
+      "name": "Career",
+      "coin": "The Teacher's Bell",
+      "fill": 150,
+      "meaning": "The work you do and the work you want.",
+      "tasks": [
+        {"id": "g-car-hard", "label": "Did the hard work task I was avoiding", "points": 20, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-prep", "label": "Prepared for a meeting, a shift, or the next day's work", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-note", "label": "Wrote a note, email, or update I'd been meaning to send", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-admin", "label": "Did the admin: inbox, invoices, or paperwork", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-followup", "label": "Followed up on a payment, email, or loose end", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-focus", "label": "Did focused work on a goal", "points": 30, "cadence": "progress", "kind": "points", "repeat": true},
+        {"id": "g-car-shared", "label": "Shared something I made or learned", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-posted", "label": "Posted or published something, even a small update", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-site", "label": "Worked on my website, portfolio, or professional tools", "points": 20, "cadence": "progress", "kind": "points", "repeat": true},
+        {"id": "g-car-outreach", "label": "Reached out to a possible client, collaborator, or opportunity", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-week", "label": "Planned or reviewed the week", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-car-skill", "label": "Learned a work skill (a video, an article, a practice)", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"}
+      ]
+    },
+    {
+      "id": "self-care",
+      "name": "Self-Care",
+      "coin": "Still Water",
+      "fill": 100,
+      "meaning": "Rest, care, sleep, and quiet.",
+      "tasks": [
+        {"id": "g-sc-teeth", "label": "Brushed my teeth (morning and night)", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-shower", "label": "Showered or did skincare", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-care", "label": "Took my daily care, meds, or vitamins", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-outside", "label": "Spent time outside in a place that calms me", "points": 20, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-wake", "label": "Woke up at a time I chose", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-lights", "label": "Lights out at a reasonable time", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-phone", "label": "Phone on the charger away from the bed", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-rest", "label": "Rested or napped when my body asked", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-appointment", "label": "A self-care appointment, or an honest check-in with myself", "points": 30, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-steady", "label": "Spent a few minutes on something that steadies me", "points": 20, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-practice", "label": "Did a little personal work: a course, a workbook, or a practice I care about", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-sc-journal", "label": "Quiet time or journaling (5 minutes counts)", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"}
+      ]
+    },
+    {
+      "id": "music-creativity",
+      "name": "Music & Creativity",
+      "coin": "The Songbird",
+      "fill": 100,
+      "meaning": "Making something of your own.",
+      "tasks": [
+        {"id": "g-mus-practice", "label": "Practiced my craft for a little while (music, art, writing, or anything I make)", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-mus-sit", "label": "Sat down with an instrument, a sketchbook, or a draft", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-mus-piece", "label": "Worked on a piece of my own (a song, a page, a project)", "points": 25, "cadence": "progress", "kind": "points", "repeat": true},
+        {"id": "g-mus-tutorial", "label": "Finished a tutorial, class, or assignment in my craft", "points": 20, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-mus-perform", "label": "Performed or shared something I made, any size", "points": 50, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-mus-draft", "label": "Recorded or saved a draft for myself", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-mus-make", "label": "Made something: music, art, writing, cooking", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-mus-finished", "label": "Finished a project I care about", "points": 1, "cadence": "progress", "kind": "bonus_coin", "repeat": true, "note": "One coin."}
+      ]
+    },
+    {
+      "id": "kindness-connection",
+      "name": "Kindness & Connection",
+      "coin": "Warm Bread",
+      "fill": 100,
+      "meaning": "Caring for people and being with them.",
+      "tasks": [
+        {"id": "g-kc-cooked", "label": "Cooked for someone, or shared a meal", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-helped", "label": "Helped a family member or someone I live with", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-call", "label": "A real call or message with someone I care about", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-quality", "label": "Quality time with someone I love", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-friend", "label": "Gave to a friend (time, a ride, listening)", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-showed", "label": "Showed up for someone's celebration, event, or hard day", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-new", "label": "Followed up with a new friend or someone I want to know better", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-promise", "label": "Kept a promise to someone", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-encouraged", "label": "Encouraged or complimented someone", "points": 5, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-kindness", "label": "Did a kindness, or gave what I could", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-hosted", "label": "Hosted guests, or made someone feel welcome", "points": 30, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-kc-care", "label": "Took care of someone", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"}
+      ]
+    },
+    {
+      "id": "faith",
+      "name": "Faith",
+      "coin": "Candlelight",
+      "fill": 100,
+      "meaning": "Practice, rest, and gratitude.",
+      "tasks": [
+        {"id": "g-faith-quiet", "label": "A quiet moment to pray, meditate, or give thanks", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-faith-prep", "label": "Prepared for a rest day or ritual", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-faith-rest", "label": "Kept a weekly day or time of rest and meaning", "points": 40, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-faith-gathering", "label": "Joined a service, class, or gathering that feeds my spirit", "points": 25, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-faith-meal", "label": "Shared a meal or time with a faith or values community", "points": 20, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-faith-read", "label": "Read or listened to something meaningful (10 minutes)", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-faith-gratitude", "label": "Gratitude list, 3 things", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-faith-moment", "label": "Marked a moment of meaning in my own way", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"}
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "coin": "The Hearth",
+      "fill": 75,
+      "meaning": "A space and things kept in order.",
+      "tasks": [
+        {"id": "g-home-bed", "label": "Made my bed", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-home-dishes", "label": "Dishes done", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-home-tidy", "label": "10-minute tidy", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-home-laundry", "label": "Washed a load of laundry", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-home-fold", "label": "Folded it and put it away", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-home-clean", "label": "Cleaned the bathroom or kitchen properly", "points": 20, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-home-travel", "label": "Took care of my car, bike, or the way I get around", "points": 10, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-home-packed", "label": "Packed for a trip, or got ready to go somewhere", "points": 15, "cadence": "weekly_or_occasional", "kind": "points"},
+        {"id": "g-home-project", "label": "Took a step on a home project (closet, repairs, organizing)", "points": 20, "cadence": "progress", "kind": "points", "repeat": true}
+      ]
+    }
+  ]
+}
