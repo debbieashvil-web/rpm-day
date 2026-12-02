@@ -1,5 +1,5 @@
 /* Offline cache for the bank app only. Scope is this folder. */
-var CACHE = "slb-static-v11";
+var CACHE = "slb-static-v12";
 var ASSETS = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ var ASSETS = [
   "./songbird.js",
   "./coins.js",
   "./tasks.json",
+  "./tasks-general.json",
   "./seed-nov16.json",
   "./manifest.webmanifest",
   "./coins/oak.png",
@@ -40,8 +41,35 @@ self.addEventListener("activate", function (event) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+function manifestPlayer(url) {
+  try {
+    var parsed = new URL(url);
+    if (parsed.pathname.slice(-20) !== "manifest.webmanifest") return "";
+    var id = String(parsed.searchParams.get("player") || "").trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{0,31}$/.test(id)) return "";
+    return id;
+  } catch (e) {
+    return "";
+  }
+}
+
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
+  var player = manifestPlayer(event.request.url);
+  if (player) {
+    event.respondWith(fetch(new URL("./manifest.webmanifest", self.location).toString()).then(function (res) {
+      return res.json();
+    }).then(function (data) {
+      data.start_url = "./index.html?player=" + player;
+      data.id = "./?player=" + player;
+      return new Response(JSON.stringify(data), {
+        headers: { "Content-Type": "application/manifest+json", "Cache-Control": "no-cache" }
+      });
+    }).catch(function () {
+      return caches.match("./manifest.webmanifest");
+    }));
+    return;
+  }
   event.respondWith(fetch(event.request).then(function (res) {
     var copy = res.clone();
     caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });

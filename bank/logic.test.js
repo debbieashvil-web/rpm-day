@@ -600,6 +600,302 @@ const ctx = { byId: byId, scoring: scoring };
   assert.strictEqual(L.importBundle({ hello: 1 }).ok, false);
 }
 
+// A named player keeps a separate blank ledger. The original keys stay put.
+{
+  assert.strictEqual(L.LAST_PLAYER_KEY, "slb.lastplayer");
+  assert.strictEqual(L.normalizePlayer("avi"), "avi");
+  assert.strictEqual(L.normalizePlayer("Avi"), "avi");
+  assert.strictEqual(L.normalizePlayer(""), "");
+  assert.strictEqual(L.normalizePlayer("../avi"), "");
+  assert.strictEqual(L.profileKey("slb.v1", ""), "slb.v1");
+  assert.strictEqual(L.profileKey("slb.v1", "avi"), "slb.p.avi.v1");
+  assert.strictEqual(L.profileKey("slb.planchecks.v1", "avi"), "slb.p.avi.planchecks.v1");
+  assert.strictEqual(L.profileKey("slb.musicchecks.v1", "avi"), "slb.p.avi.musicchecks.v1");
+  assert.strictEqual(L.profileKey("slb.sync.optin", "avi"), "slb.p.avi.sync.optin");
+  assert.strictEqual(L.profileKey("slb.sync.sent", "avi"), "slb.p.avi.sync.sent");
+  assert.strictEqual(L.profileKey("slb.tasks.v1", "avi"), "slb.p.avi.tasks.v1");
+  assert.notStrictEqual(L.profileKey("slb.v1", "avi"), L.profileKey("slb.v1", "sam"));
+  assert.strictEqual(L.resolvePlayer("avi", { standalone: false, lastPlayer: "" }), "avi");
+  assert.strictEqual(L.resolvePlayer("", { standalone: false, lastPlayer: "avi" }), "");
+  assert.strictEqual(L.resolvePlayer("", { standalone: true, lastPlayer: "avi" }), "avi");
+  assert.strictEqual(L.resolvePlayer("", { standalone: true, lastPlayer: "" }), "");
+  assert.strictEqual(L.syncAllowed(""), true);
+  assert.strictEqual(L.syncAllowed("avi"), false);
+  assert.strictEqual(L.showSeed(""), true);
+  assert.strictEqual(L.showSeed("avi"), false);
+  assert.deepStrictEqual(L.profileTabs(""), ["today", "week", "bank"]);
+  assert.deepStrictEqual(L.profileTabs("avi"), ["bank"]);
+  assert.strictEqual(L.tasksUrlFor("", "tasks.json"), "tasks.json");
+  assert.strictEqual(L.tasksUrlFor("avi", "tasks.json"), "tasks-general.json");
+  assert.strictEqual(L.tasksUrlFor("avi", "bank/tasks.json"), "bank/tasks-general.json");
+  assert.strictEqual(L.manifestStart(""), "./index.html");
+  assert.strictEqual(L.manifestStart("avi"), "./index.html?player=avi");
+
+  const debbieLedger = L.blank();
+  L.toggleTask(debbieLedger, byId["home-bed"], { day: "2026-12-02" });
+  const debbieRaw = JSON.stringify(debbieLedger);
+  const storage = memoryStorage({
+    "slb.v1": debbieRaw,
+    "slb.planchecks.v1": "{}",
+    "slb.sync.optin": "1",
+    "slb.sync.sent": "{}"
+  });
+  function readLedger(player) {
+    const key = L.profileKey("slb.v1", player);
+    const raw = storage.getItem(key);
+    if (!raw) return L.blank();
+    return L.ensureShape(JSON.parse(raw));
+  }
+  const avi = readLedger("avi");
+  assert.strictEqual(avi.entries.length, 0);
+  assert.strictEqual(avi.banked.length, 0);
+  L.DOMAINS.forEach(function (d) { assert.strictEqual(avi.meters[d.id], 0, d.id); });
+  storage.setItem(L.profileKey("slb.v1", "avi"), JSON.stringify(L.blank()));
+  storage.setItem(L.profileKey("slb.tasks.v1", "avi"), JSON.stringify(L.blankTaskOverlay()));
+  assert.strictEqual(storage.getItem("slb.v1"), debbieRaw);
+  assert.strictEqual(storage.getItem("slb.sync.optin"), "1");
+  assert.strictEqual(storage.getItem(L.profileKey("slb.sync.optin", "avi")), null);
+  assert.notStrictEqual(storage.getItem(L.profileKey("slb.v1", "avi")), storage.getItem("slb.v1"));
+  const still = readLedger("");
+  assert.strictEqual(still.entries.length, 1);
+  assert.strictEqual(still.entries[0].points, 10);
+  assert.strictEqual(still.meters.home, 10);
+}
+
+// Task edits sit on top of the catalog. Earned points stay on the ledger row.
+{
+  const catalog = JSON.parse(JSON.stringify(tasks));
+  const snapshot = JSON.stringify(catalog);
+  const before = L.blankTaskOverlay();
+  const beforeSnap = JSON.stringify(before);
+  const renamed = L.overlayUpdate(before, "home-bed", { label: "Bed made", points: 12 });
+  assert.ok(renamed);
+  assert.strictEqual(JSON.stringify(before), beforeSnap);
+  assert.strictEqual(renamed.edits["home-bed"].label, "Bed made");
+  assert.strictEqual(renamed.edits["home-bed"].points, 12);
+  const viewed = L.applyTaskOverlay(catalog, renamed);
+  assert.strictEqual(JSON.stringify(catalog), snapshot);
+  const bed = viewed.find(function (d) { return d.id === "home"; }).tasks.find(function (t) { return t.id === "home-bed"; });
+  assert.strictEqual(bed.label, "Bed made");
+  assert.strictEqual(bed.points, 12);
+  const original = catalog.domains.find(function (d) { return d.id === "home"; }).tasks.find(function (t) { return t.id === "home-bed"; });
+  assert.strictEqual(original.label, "Made my bed");
+  assert.strictEqual(original.points, 10);
+
+  const hidden = L.overlayHide(renamed, "home-bed");
+  const afterHide = L.applyTaskOverlay(catalog, hidden);
+  assert.strictEqual(afterHide.find(function (d) { return d.id === "home"; }).tasks.some(function (t) { return t.id === "home-bed"; }), false);
+  const restored = L.overlayRestore(hidden, "home-bed");
+  const bedAgain = L.applyTaskOverlay(catalog, restored).find(function (d) { return d.id === "home"; }).tasks.find(function (t) { return t.id === "home-bed"; });
+  assert.strictEqual(bedAgain.label, "Bed made");
+  assert.strictEqual(bedAgain.points, 12);
+  const bedReset = L.applyTaskOverlay(catalog, L.resetTaskOverlay()).find(function (d) { return d.id === "home"; }).tasks.find(function (t) { return t.id === "home-bed"; });
+  assert.strictEqual(bedReset.label, "Made my bed");
+  assert.strictEqual(bedReset.points, 10);
+
+  const added = L.overlayAdd(L.blankTaskOverlay(), { label: "Stretch at the door", points: 8, domainId: "body" });
+  assert.ok(added && added.task.id.indexOf("custom-") === 0);
+  assert.strictEqual(added.task.points, 8);
+  assert.ok(L.applyTaskOverlay(catalog, added.overlay).find(function (d) { return d.id === "body"; }).tasks.some(function (t) { return t.id === added.task.id; }));
+  const dropped = L.overlayHide(added.overlay, added.task.id);
+  assert.strictEqual(dropped.added.length, 0);
+  assert.strictEqual(L.applyTaskOverlay(catalog, dropped).find(function (d) { return d.id === "body"; }).tasks.some(function (t) { return t.id === added.task.id; }), false);
+  assert.strictEqual(L.overlayUpdate(before, "home-bed", { label: " ", points: 10 }), null);
+  assert.strictEqual(L.overlayUpdate(before, "home-bed", { label: "Bed", points: 0 }), null);
+  assert.strictEqual(L.overlayAdd(before, { label: "Nope", points: 10, domainId: "nope" }), null);
+  assert.strictEqual(L.overlayUpdate(before, "home-bed", { label: "Bed", points: 500 }).edits["home-bed"].points, 200);
+
+  const milestone = L.overlayUpdate(before, "body-milestone", { label: "My milestone", points: 40, bonus: true });
+  const milestoneTask = L.applyTaskOverlay(tasks, milestone).find(function (d) { return d.id === "body"; }).tasks.find(function (t) { return t.id === "body-milestone"; });
+  assert.strictEqual(milestoneTask.label, "My milestone");
+  assert.strictEqual(milestoneTask.points, 1);
+  assert.strictEqual(milestoneTask.kind, "bonus_coin");
+
+  const s = L.blank();
+  L.creditTask(s, byId["home-bed"], { day: "2026-12-02" });
+  assert.strictEqual(s.entries[0].points, 10);
+  assert.strictEqual(s.meters.home, 10);
+  const edited = L.overlayUpdate(L.blankTaskOverlay(), "home-bed", { label: "Other name", points: 50 });
+  L.overlayHide(edited, "home-bed");
+  L.recompute(s);
+  assert.strictEqual(s.entries.length, 1);
+  assert.strictEqual(s.entries[0].points, 10);
+  assert.strictEqual(s.entries[0].label, "Made my bed");
+  assert.strictEqual(s.meters.home, 10);
+  const changed = L.applyTaskOverlay(tasks, edited).find(function (d) { return d.id === "home"; }).tasks.find(function (t) { return t.id === "home-bed"; });
+  const s2 = L.blank();
+  s2.entries.push(JSON.parse(JSON.stringify(s.entries[0])));
+  L.creditTask(s2, changed, { day: "2026-12-03" });
+  assert.strictEqual(s2.entries[0].points, 10);
+  assert.strictEqual(s2.entries[1].points, 50);
+  assert.strictEqual(s2.meters.home, 60);
+  L.recompute(s2);
+  assert.strictEqual(s2.entries[0].points, 10);
+  assert.strictEqual(s2.meters.home, 60);
+}
+
+// The shared catalog uses the same coins and the general task list.
+{
+  const general = require("./tasks-general.json");
+  const kit = {
+    resilience: [
+      ["Made a hard call I'd been putting off", 40],
+      ["Handled a hard admin or legal task", 50],
+      ["Showed up on a short-sleep day and did at least one thing", 30],
+      ["Came back to my routine after a break, with no guilt", 40],
+      ["Asked for help", 25],
+      ["Put myself out there (talked to someone new, joined in, spoke up)", 30],
+      ["Let a \"no\" land and stayed okay", 40],
+      ["Did something I was dreading", 30],
+      ["Set a boundary kindly", 30],
+      ["Felt a strong feeling and paused before acting on it", 25],
+      ["Took a step on an unfinished job I'd been avoiding", 20, true]
+    ],
+    body: [
+      ["Moved my body for 20 minutes", 25],
+      ["Strength or workout session", 50],
+      ["A longer walk or cardio session", 40],
+      ["Stretched for a few minutes", 10],
+      ["Drank enough water", 15],
+      ["Ate a real breakfast", 10],
+      ["Ate a solid, satisfying meal", 15],
+      ["Logged what I ate, without judging the numbers", 15],
+      ["Took a walk or got my steps in", 15],
+      ["Cooked or prepped a healthy meal for myself", 25],
+      ["Gave my body a recovery day, on purpose", 15],
+      ["A body milestone I set for myself", 1, "bonus_coin"]
+    ],
+    finances: [
+      ["Checked my budget or balances (10 minutes counts)", 15],
+      ["Paid a bill on time", 25],
+      ["Looked over a recent purchase or statement", 10],
+      ["Made an extra payment toward a debt or bill, any amount", 40],
+      ["Used a 24-hour pause before a small charge or signup", 20],
+      ["Canceled an unused subscription or trial", 25],
+      ["Put money into savings", 25],
+      ["Opened a savings account, or started a savings habit", 50],
+      ["Handled a money admin task I'd been putting off", 30],
+      ["Spent 10 minutes learning about money", 15],
+      ["Took a step on a money or housing goal", 20, true],
+      ["Paid off a debt completely", 1, "bonus_coin"]
+    ],
+    career: [
+      ["Did the hard work task I was avoiding", 20],
+      ["Prepared for a meeting, a shift, or the next day's work", 10],
+      ["Wrote a note, email, or update I'd been meaning to send", 10],
+      ["Did the admin: inbox, invoices, or paperwork", 10],
+      ["Followed up on a payment, email, or loose end", 15],
+      ["Did focused work on a goal", 30, true],
+      ["Shared something I made or learned", 25],
+      ["Posted or published something, even a small update", 15],
+      ["Worked on my website, portfolio, or professional tools", 20, true],
+      ["Reached out to a possible client, collaborator, or opportunity", 25],
+      ["Planned or reviewed the week", 15],
+      ["Learned a work skill (a video, an article, a practice)", 15]
+    ],
+    "self-care": [
+      ["Brushed my teeth (morning and night)", 10],
+      ["Showered or did skincare", 10],
+      ["Took my daily care, meds, or vitamins", 15],
+      ["Spent time outside in a place that calms me", 20],
+      ["Woke up at a time I chose", 25],
+      ["Lights out at a reasonable time", 25],
+      ["Phone on the charger away from the bed", 10],
+      ["Rested or napped when my body asked", 10],
+      ["A self-care appointment, or an honest check-in with myself", 30],
+      ["Spent a few minutes on something that steadies me", 20],
+      ["Did a little personal work: a course, a workbook, or a practice I care about", 25],
+      ["Quiet time or journaling (5 minutes counts)", 10]
+    ],
+    "music-creativity": [
+      ["Practiced my craft for a little while (music, art, writing, or anything I make)", 25],
+      ["Sat down with an instrument, a sketchbook, or a draft", 25],
+      ["Worked on a piece of my own (a song, a page, a project)", 25, true],
+      ["Finished a tutorial, class, or assignment in my craft", 20],
+      ["Performed or shared something I made, any size", 50],
+      ["Recorded or saved a draft for myself", 15],
+      ["Made something: music, art, writing, cooking", 15],
+      ["Finished a project I care about", 1, "bonus_coin"]
+    ],
+    "kindness-connection": [
+      ["Cooked for someone, or shared a meal", 15],
+      ["Helped a family member or someone I live with", 15],
+      ["A real call or message with someone I care about", 10],
+      ["Quality time with someone I love", 15],
+      ["Gave to a friend (time, a ride, listening)", 15],
+      ["Showed up for someone's celebration, event, or hard day", 25],
+      ["Followed up with a new friend or someone I want to know better", 15],
+      ["Kept a promise to someone", 15],
+      ["Encouraged or complimented someone", 5],
+      ["Did a kindness, or gave what I could", 15],
+      ["Hosted guests, or made someone feel welcome", 30],
+      ["Took care of someone", 10]
+    ],
+    faith: [
+      ["A quiet moment to pray, meditate, or give thanks", 10],
+      ["Prepared for a rest day or ritual", 25],
+      ["Kept a weekly day or time of rest and meaning", 40],
+      ["Joined a service, class, or gathering that feeds my spirit", 25],
+      ["Shared a meal or time with a faith or values community", 20],
+      ["Read or listened to something meaningful (10 minutes)", 15],
+      ["Gratitude list, 3 things", 10],
+      ["Marked a moment of meaning in my own way", 15]
+    ],
+    home: [
+      ["Made my bed", 10],
+      ["Dishes done", 10],
+      ["10-minute tidy", 10],
+      ["Washed a load of laundry", 15],
+      ["Folded it and put it away", 10],
+      ["Cleaned the bathroom or kitchen properly", 20],
+      ["Took care of my car, bike, or the way I get around", 10],
+      ["Packed for a trip, or got ready to go somewhere", 15],
+      ["Took a step on a home project (closet, repairs, organizing)", 20, true]
+    ]
+  };
+  let generalCount = 0;
+  assert.strictEqual(general.domains.length, L.DOMAINS.length);
+  general.domains.forEach(function (d, i) {
+    assert.strictEqual(d.id, L.DOMAINS[i].id);
+    assert.strictEqual(d.name, L.DOMAINS[i].name);
+    assert.strictEqual(d.coin, L.DOMAINS[i].coin);
+    assert.strictEqual(d.fill, L.DOMAINS[i].fill);
+    const rows = kit[d.id];
+    assert.strictEqual(d.tasks.length, rows.length, d.id);
+    d.tasks.forEach(function (t, n) {
+      generalCount++;
+      assert.strictEqual(t.label, rows[n][0], t.id);
+      assert.strictEqual(t.points, rows[n][1], t.label);
+      if (rows[n][2] === "bonus_coin") {
+        assert.strictEqual(t.kind, "bonus_coin", t.label);
+        assert.strictEqual(t.repeat, true, t.label);
+      } else {
+        assert.strictEqual(t.kind, "points", t.label);
+        assert.strictEqual(!!t.repeat, rows[n][2] === true, t.label);
+      }
+    });
+  });
+  assert.strictEqual(generalCount, 96);
+  ["Debbie", "Melody", "Forgie"].forEach(function (name) {
+    assert.strictEqual(JSON.stringify(general).indexOf(name), -1, name);
+  });
+  const bankHtml = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+  const bankApp = fs.readFileSync(path.join(__dirname, "app.js"), "utf8");
+  const bankBrowser = fs.readFileSync(path.join(__dirname, "browser.js"), "utf8");
+  assert.ok(bankBrowser.indexOf('var KEY = "slb.v1"') >= 0);
+  assert.ok(bankBrowser.indexOf("ledgerKey") >= 0);
+  assert.ok(bankBrowser.indexOf("tasksUrlFor") >= 0);
+  assert.ok(bankBrowser.indexOf("LAST_PLAYER_KEY") >= 0);
+  assert.ok(bankHtml.indexOf("slb.lastplayer") >= 0);
+  assert.ok(bankHtml.indexOf('href="manifest.webmanifest"') >= 0);
+  assert.ok(bankApp.indexOf("Edit tasks") >= 0);
+  assert.ok(bankApp.indexOf("Reset to default tasks") >= 0);
+  assert.ok(bankApp.indexOf("syncAllowed") >= 0);
+  assert.ok(bankApp.indexOf("showSeed") >= 0);
+  assert.ok(bankApp.indexOf('profileKey("slb.planchecks.v1"') >= 0);
+  assert.strictEqual(bankApp.indexOf("Debbie"), -1);
+}
+
 // Musts stay between 0 and 5, and easy day wants five real tasks.
 {
   const s = fresh();
@@ -707,12 +1003,14 @@ const ctx = { byId: byId, scoring: scoring };
     assert.strictEqual(JSON.stringify(weekFile).indexOf(name), -1, name);
   });
   const sw = fs.readFileSync(path.join(__dirname, "sw.js"), "utf8");
-  assert.ok(sw.indexOf("slb-static-v11") >= 0);
+  assert.ok(sw.indexOf("slb-static-v12") >= 0);
+  assert.strictEqual(sw.indexOf("slb-static-v11"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v10"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v9"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v8"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v7"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v6"), -1);
+  assert.ok(sw.indexOf("./tasks-general.json") >= 0);
   assert.ok(sw.indexOf("./sync.js") >= 0);
   const manifest = fs.readFileSync(path.join(__dirname, "manifest.webmanifest"), "utf8");
   assert.ok(manifest.indexOf("The Self Love Bank Game") >= 0);

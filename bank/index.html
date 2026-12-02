@@ -10,6 +10,30 @@
 <meta name="apple-mobile-web-app-title" content="Bank Game">
 <title>The Self Love Bank Game</title>
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(location.search);
+    var id = String(params.get("player") || "").trim().toLowerCase();
+    var ok = /^[a-z0-9][a-z0-9-]{0,31}$/.test(id);
+    var home = navigator.standalone === true ||
+      !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    if (!ok && home) {
+      var last = String(localStorage.getItem("slb.lastplayer") || "").trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9-]{0,31}$/.test(last)) {
+        var next = new URL(location.href);
+        next.searchParams.set("player", last);
+        location.replace(next.pathname + next.search + next.hash);
+        return;
+      }
+    }
+    if (!ok) return;
+    localStorage.setItem("slb.lastplayer", id);
+    var link = document.querySelector('link[rel="manifest"]');
+    if (link) link.href = "manifest.webmanifest?player=" + encodeURIComponent(id);
+  } catch (e) {}
+})();
+</script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -756,6 +756,214 @@
     return out;
   }
 
+  /* A player id is a short slug from ?player=. Empty means the original profile. */
+  var LAST_PLAYER_KEY = "slb.lastplayer";
+
+  function normalizePlayer(raw) {
+    var id = String(raw == null ? "" : raw).trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{0,31}$/.test(id)) return "";
+    return id;
+  }
+
+  /* slb.v1 stays slb.v1. A named player uses slb.p.<id>.v1 and the same prefix on every other key. */
+  function profileKey(base, player) {
+    var id = normalizePlayer(player);
+    var name = String(base || "");
+    if (!id) return name;
+    if (name.indexOf("slb.") === 0) return "slb.p." + id + "." + name.slice(4);
+    return "slb.p." + id + "." + name;
+  }
+
+  /* The query wins. A Home Screen launch with no query keeps the last named player.
+     A normal visit with no query stays the original profile, even if a name was stored. */
+  function resolvePlayer(queryPlayer, opts) {
+    var fromQuery = normalizePlayer(queryPlayer);
+    if (fromQuery) return fromQuery;
+    opts = opts || {};
+    if (opts.standalone) return normalizePlayer(opts.lastPlayer);
+    return "";
+  }
+
+  function syncAllowed(player) {
+    return !normalizePlayer(player);
+  }
+
+  function showSeed(player) {
+    return !normalizePlayer(player);
+  }
+
+  function profileTabs(player) {
+    return normalizePlayer(player) ? ["bank"] : ["today", "week", "bank"];
+  }
+
+  function tasksUrlFor(player, fallback) {
+    var named = fallback || "tasks.json";
+    if (!normalizePlayer(player)) return named;
+    var slash = named.lastIndexOf("/");
+    var prefix = slash >= 0 ? named.slice(0, slash + 1) : "";
+    return prefix + "tasks-general.json";
+  }
+
+  function manifestStart(player) {
+    var id = normalizePlayer(player);
+    return id ? "./index.html?player=" + id : "./index.html";
+  }
+
+  function clampPoints(value) {
+    if (value == null || value === "") return null;
+    var points = Math.round(Number(value));
+    if (!(points >= 1)) return null;
+    if (points > 200) points = 200;
+    return points;
+  }
+
+  function blankTaskOverlay() {
+    return { version: 1, added: [], edits: {}, hidden: {} };
+  }
+
+  function ensureTaskOverlay(overlay) {
+    var next = blankTaskOverlay();
+    if (!overlay || typeof overlay !== "object" || Array.isArray(overlay)) return next;
+    var added = Array.isArray(overlay.added) ? overlay.added : [];
+    added.forEach(function (t) {
+      if (!t || typeof t !== "object") return;
+      var label = String(t.label || "").trim().slice(0, 80);
+      var points = clampPoints(t.points);
+      var id = String(t.id || "");
+      if (!label || !domain(t.domainId) || points == null || id.indexOf("custom-") !== 0) return;
+      next.added.push({
+        id: id,
+        domainId: t.domainId,
+        label: label,
+        points: points,
+        repeat: false,
+        kind: "points",
+        cadence: "daily",
+        added: true
+      });
+    });
+    var edits = overlay.edits && typeof overlay.edits === "object" && !Array.isArray(overlay.edits) ? overlay.edits : {};
+    Object.keys(edits).forEach(function (id) {
+      var edit = edits[id];
+      if (!edit || typeof edit !== "object" || !id) return;
+      var clean = {};
+      if (edit.label != null) {
+        var label = String(edit.label).trim().slice(0, 80);
+        if (label) clean.label = label;
+      }
+      if (edit.points != null) {
+        var points = clampPoints(edit.points);
+        if (points != null) clean.points = points;
+      }
+      if (clean.label || clean.points) next.edits[id] = clean;
+    });
+    var hidden = overlay.hidden && typeof overlay.hidden === "object" && !Array.isArray(overlay.hidden) ? overlay.hidden : {};
+    Object.keys(hidden).forEach(function (id) {
+      if (id && hidden[id]) next.hidden[id] = true;
+    });
+    return next;
+  }
+
+  function resetTaskOverlay() {
+    return blankTaskOverlay();
+  }
+
+  /* Rename and, unless it is a whole-coin celebration, set points. Does not touch the ledger. */
+  function overlayUpdate(overlay, id, spec) {
+    spec = spec || {};
+    var taskId = String(id || "");
+    var label = String(spec.label || "").trim().slice(0, 80);
+    var bonus = !!spec.bonus;
+    var points = bonus ? null : clampPoints(spec.points);
+    if (!taskId || !label) return null;
+    if (!bonus && points == null) return null;
+    var next = ensureTaskOverlay(overlay);
+    for (var i = 0; i < next.added.length; i++) {
+      if (next.added[i].id === taskId) {
+        next.added[i].label = label;
+        if (!bonus) next.added[i].points = points;
+        return next;
+      }
+    }
+    var edit = { label: label };
+    if (!bonus) edit.points = points;
+    next.edits[taskId] = edit;
+    return next;
+  }
+
+  function overlayAdd(overlay, spec) {
+    spec = spec || {};
+    var label = String(spec.label || "").trim().slice(0, 80);
+    var points = clampPoints(spec.points);
+    if (!label || points == null || !domain(spec.domainId)) return null;
+    var next = ensureTaskOverlay(overlay);
+    var task = {
+      id: "custom-" + uid(),
+      domainId: spec.domainId,
+      label: label,
+      points: points,
+      repeat: false,
+      kind: "points",
+      cadence: "daily",
+      added: true
+    };
+    next.added.push(task);
+    return { overlay: next, task: task };
+  }
+
+  /* Hide a catalog task, or drop an added task. Ledger rows are not removed. */
+  function overlayHide(overlay, id) {
+    var taskId = String(id || "");
+    if (!taskId) return null;
+    var next = ensureTaskOverlay(overlay);
+    var kept = [];
+    var removed = false;
+    next.added.forEach(function (t) {
+      if (t.id === taskId) removed = true;
+      else kept.push(t);
+    });
+    next.added = kept;
+    if (!removed) next.hidden[taskId] = true;
+    return next;
+  }
+
+  function overlayRestore(overlay, id) {
+    var taskId = String(id || "");
+    if (!taskId) return null;
+    var next = ensureTaskOverlay(overlay);
+    delete next.hidden[taskId];
+    return next;
+  }
+
+  /* A fresh list of domains. The catalog file and the overlay object stay as they were.
+     Earned points live on ledger entries, so a later edit does not move a coin. */
+  function applyTaskOverlay(catalog, overlay) {
+    var clean = ensureTaskOverlay(overlay);
+    var domains = JSON.parse(JSON.stringify((catalog && catalog.domains) || []));
+    var addedByDomain = {};
+    clean.added.forEach(function (t) {
+      if (!addedByDomain[t.domainId]) addedByDomain[t.domainId] = [];
+      addedByDomain[t.domainId].push(JSON.parse(JSON.stringify(t)));
+    });
+    domains.forEach(function (d) {
+      d.tasks = (d.tasks || []).filter(function (t) {
+        return t && t.id && !clean.hidden[t.id];
+      }).map(function (t) {
+        t.domainId = d.id;
+        var edit = clean.edits[t.id];
+        if (!edit) return t;
+        if (edit.label) t.label = edit.label;
+        if (edit.points && t.kind !== "bonus_coin") t.points = edit.points;
+        return t;
+      });
+      (addedByDomain[d.id] || []).forEach(function (t) {
+        t.domainId = d.id;
+        d.tasks.push(t);
+      });
+    });
+    return domains;
+  }
+
   return {
     DOMAINS: DOMAINS,
     EASY_DEFAULT: EASY_DEFAULT,
@@ -812,6 +1020,23 @@
     importBundle: importBundle,
     ensureShape: ensureShape,
     mergeEntries: mergeEntries,
-    active: active
+    active: active,
+    LAST_PLAYER_KEY: LAST_PLAYER_KEY,
+    normalizePlayer: normalizePlayer,
+    profileKey: profileKey,
+    resolvePlayer: resolvePlayer,
+    syncAllowed: syncAllowed,
+    showSeed: showSeed,
+    profileTabs: profileTabs,
+    tasksUrlFor: tasksUrlFor,
+    manifestStart: manifestStart,
+    blankTaskOverlay: blankTaskOverlay,
+    ensureTaskOverlay: ensureTaskOverlay,
+    resetTaskOverlay: resetTaskOverlay,
+    overlayUpdate: overlayUpdate,
+    overlayAdd: overlayAdd,
+    overlayHide: overlayHide,
+    overlayRestore: overlayRestore,
+    applyTaskOverlay: applyTaskOverlay
   };
 });
