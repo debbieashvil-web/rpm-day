@@ -405,6 +405,7 @@ textarea.field { min-height: 72px; resize: vertical; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.edit-row {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--line);

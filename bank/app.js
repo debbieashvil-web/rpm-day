@@ -22,6 +22,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     customDraft: { label: "", points: "10", domainId: "home", repeat: false },
     editing: false,
     editDraft: {},
+    domainDraft: {},
     addDraft: { label: "", points: "10", domainId: "home" },
     editError: "",
     resetAsk: false
@@ -65,9 +66,26 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     for (var i = 0; i < state.customTasks.length; i++) if (state.customTasks[i].id === id) return state.customTasks[i];
     return null;
   }
-  function fullest() {
-    var best = L.DOMAINS[0].id, pct = -1;
+  function catalogDomain(id) {
+    var domains = (SLB.tasks && SLB.tasks.domains) || [];
+    for (var i = 0; i < domains.length; i++) if (domains[i].id === id) return domains[i];
+    return null;
+  }
+  function viewDomain(id) {
+    return L.presentDomain(id, catalogDomain(id));
+  }
+  function viewDomains() {
+    var list = [];
     L.DOMAINS.forEach(function (d) {
+      var shown = viewDomain(d.id);
+      if (shown) list.push(shown);
+    });
+    return list;
+  }
+  function fullest() {
+    var list = viewDomains();
+    var best = list.length ? list[0].id : L.DOMAINS[0].id, pct = -1;
+    list.forEach(function (d) {
       var p = (state.meters[d.id] || 0) / d.fill;
       if (p > pct) { pct = p; best = d.id; }
     });
@@ -142,7 +160,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
       week: week ? [week.title, week.tag].filter(Boolean).join(" · ") : "A week shows up when it is written."
     };
     if (ui.editing && ui.tab === "bank") {
-      $("h1").textContent = "Edit tasks";
+      $("h1").textContent = "Tasks and domains";
       $("sub").textContent = "Changes stay on this phone. Coins you already earned stay.";
     } else {
       $("h1").textContent = titles[ui.tab] || "Today";
@@ -193,6 +211,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     return html;
   }
   function musicCard() {
+    if (!L.showMusicCard(PLAYER)) return "";
     var day = L.dayKey(now());
     var html = '<section class="panel" data-music-card><p class="kicker">Music</p>';
     L.MUSIC_TAPS.forEach(function (tap) {
@@ -333,7 +352,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
   }
   function bonusTasks() {
     var list = [];
-    L.DOMAINS.forEach(function (d) {
+    viewDomains().forEach(function (d) {
       domainTasks(d.id).forEach(function (t) {
         if (t.kind === "bonus_coin") list.push(t);
       });
@@ -342,16 +361,25 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
   }
   function renderEditor() {
     if (!ui.domainId) ui.domainId = fullest();
-    var dom = L.domain(ui.domainId);
+    var dom = viewDomain(ui.domainId) || viewDomains()[0];
+    if (!dom) return "";
+    ui.domainId = dom.id;
+    var wording = ui.domainDraft[dom.id] || {};
+    var nameVal = wording.name != null ? wording.name : dom.name;
+    var meaningVal = wording.meaning != null ? wording.meaning : dom.meaning;
     var html = '<button type="button" class="ghost" data-edit-done>Done</button>';
-    html += '<p class="hint">Rename a task, change its points, or hide it. The list is saved on this phone. Reset brings the original list back.</p>';
+    html += '<p class="hint">Rename a task, change its points, or hide it. You can also rename this coin and the line under it. Saved on this phone. Reset brings the original list back.</p>';
     if (ui.editError) html += '<p class="hint" role="status">' + esc(ui.editError) + "</p>";
     html += '<div class="chips" aria-label="Coins">';
-    L.DOMAINS.forEach(function (d) {
+    viewDomains().forEach(function (d) {
       html += '<button type="button" class="chip' + (d.id === ui.domainId ? " on" : "") + '" data-domain="' + d.id + '">' + esc(d.coin) + "</button>";
     });
     html += "</div>";
     html += '<section class="panel" id="tasks"><div class="coinlet">' + miniArt(dom) + "<div><p class=\"kicker\">Edit</p><h2>" + esc(L.coinLabel(dom)) + "</h2></div></div>";
+    html += '<p class="kicker">This life area</p>';
+    html += '<input class="field" data-domain-name maxlength="40" aria-label="Life area name" value="' + esc(nameVal) + '">';
+    html += '<input class="field" data-domain-meaning maxlength="120" aria-label="Line under the coin" value="' + esc(meaningVal) + '">';
+    html += '<button type="button" class="stamp" data-domain-save>Save wording</button>';
     domainTasks(dom.id).forEach(function (t) {
       var draft = ui.editDraft[t.id];
       var labelVal = draft && draft.label != null ? draft.label : t.label;
@@ -382,9 +410,9 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     html += '<input class="field" data-add-label maxlength="80" placeholder="The task, in your words" aria-label="New task" value="' + esc(ui.addDraft.label) + '">';
     html += '<input class="field" data-add-points inputmode="numeric" aria-label="Points" value="' + esc(ui.addDraft.points) + '">';
     html += '<button type="button" class="stamp" data-add-save>Add task</button></section>';
-    html += '<section class="panel"><button type="button" class="ghost" data-reset-ask>Reset to default tasks</button>';
+    html += '<section class="panel"><button type="button" class="ghost" data-reset-ask>Reset to default tasks and domains</button>';
     if (ui.resetAsk) {
-      html += '<p class="hint">This puts the list back. Coins you already earned stay.</p>';
+      html += '<p class="hint">This puts tasks and life areas back. Coins you already earned stay.</p>';
       html += '<button type="button" class="stamp" data-reset-yes>Reset</button>';
       html += '<button type="button" class="ghost" data-reset-no>Cancel</button>';
     }
@@ -396,9 +424,9 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     var day = L.dayKey(n);
     if (!ui.domainId) ui.domainId = fullest();
     if (ui.editing) return renderEditor();
-    var html = '<p class="edit-jump"><button type="button" class="textlink" data-edit-open>Edit tasks</button></p>';
+    var html = '<p class="edit-jump"><button type="button" class="textlink" data-edit-open>Edit tasks and domains</button></p>';
     html += '<div class="grid">';
-    L.DOMAINS.forEach(function (d) {
+    viewDomains().forEach(function (d) {
       var meter = state.meters[d.id] || 0;
       var pct = Math.max(0, Math.min(100, Math.round(100 * meter / d.fill)));
       var kept = state.banked.filter(function (c) { return c.domainId === d.id; }).length;
@@ -411,7 +439,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     });
     html += "</div>";
     html += musicCard();
-    var dom = L.domain(ui.domainId);
+    var dom = viewDomain(ui.domainId);
     html += '<section class="panel" id="tasks"><div class="coinlet">' + miniArt(dom) + "<div><p class=\"kicker\">Coin</p><h2>" + esc(L.coinLabel(dom)) + "</h2></div></div>";
     html += '<p class="hint">' + esc(dom.meaning) + "</p>";
     var groups = { daily: [], weekly_or_occasional: [], progress: [] };
@@ -431,7 +459,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     bonusTasks().forEach(function (t) {
       var id = t.id;
       if (!t) return;
-      var cd = L.domain(t.domainId);
+      var cd = viewDomain(t.domainId);
       html += '<button type="button" class="bonus" data-bonus="' + id + '">' + miniArt(cd) + "<b>" + esc(t.label) + "</b>" + coinStack(cd) + "</button>";
     });
     html += "</section>";
@@ -440,7 +468,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
       html += '<input class="field" data-custom-label maxlength="80" placeholder="The task, in your words" value="' + esc(ui.customDraft.label) + '">';
       html += '<input class="field" data-custom-points inputmode="numeric" min="1" max="200" value="' + esc(ui.customDraft.points) + '" aria-label="Points">';
       html += '<div class="chips">';
-      L.DOMAINS.forEach(function (d) {
+      viewDomains().forEach(function (d) {
         html += '<button type="button" class="chip' + (d.id === ui.customDraft.domainId ? " on" : "") + '" data-custom-domain="' + d.id + '">' + esc(L.coinLabel(d)) + "</button>";
       });
       html += '</div><label class="check"><input type="checkbox" data-custom-repeat' + (ui.customDraft.repeat ? " checked" : "") + "> A step I may repeat</label>";
@@ -452,7 +480,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     else {
       html += '<div class="shelf">';
       state.banked.slice().reverse().forEach(function (c) {
-        var domc = L.domain(c.domainId);
+        var domc = viewDomain(c.domainId);
         html += '<div class="kept"><img src="' + esc(art(c.domainId)) + '" alt="">' + coinStack(domc) + '<span class="when">' + esc(L.prettyDay(c.day)) + (c.bonus ? "<br>celebration" : "") + "</span></div>";
       });
       html += "</div>";
@@ -510,7 +538,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     if (dropping || !dropQ.length) return;
     dropping = true;
     var d = dropQ.shift();
-    var dom = L.domain(d.domainId);
+    var dom = viewDomain(d.domainId);
     var veil = $("veil");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     veil.classList.toggle("still", !!reduce);
@@ -520,7 +548,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
       '<p class="fall-name">' + esc(L.coinLabel(dom)) + "</p>" +
       '<p class="fall-date">' + esc(L.prettyDay(d.day)) + "</p>" +
       (extra ? '<p class="fall-note">' + esc(extra) + "</p>" : "") +
-      '<p class="fall-free">' + esc(L.CELEBRATE[d.domainId] || "") + "</p></div>";
+      '<p class="fall-free">' + esc(L.celebrate(PLAYER, d.domainId)) + "</p></div>";
     veil.hidden = false;
     var tabs = document.querySelector(".tabs");
     if (tabs) tabs.style.visibility = "hidden";
@@ -533,7 +561,19 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     }, reduce ? 1600 : 2600);
   }
 
+  function captureDomain() {
+    if (!ui.domainId) return;
+    var name = document.querySelector("[data-domain-name]");
+    var meaning = document.querySelector("[data-domain-meaning]");
+    if (!name && !meaning) return;
+    var prev = ui.domainDraft[ui.domainId] || {};
+    ui.domainDraft[ui.domainId] = {
+      name: name ? name.value : (prev.name != null ? prev.name : ""),
+      meaning: meaning ? meaning.value : (prev.meaning != null ? prev.meaning : "")
+    };
+  }
   function captureEdit() {
+    captureDomain();
     document.querySelectorAll("[data-edit-id]").forEach(function (row) {
       var id = row.getAttribute("data-edit-id");
       if (!id) return;
@@ -612,6 +652,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     if (el.hasAttribute("data-edit-open")) {
       ui.editing = true;
       ui.editDraft = {};
+      ui.domainDraft = {};
       ui.editError = "";
       ui.resetAsk = false;
       if (!ui.domainId) ui.domainId = fullest();
@@ -622,10 +663,29 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     }
     if (el.hasAttribute("data-edit-done")) {
       ui.editing = false;
+      ui.domainDraft = {};
       ui.editError = "";
       ui.resetAsk = false;
       render();
       window.scrollTo(0, 0);
+      return;
+    }
+    if (el.hasAttribute("data-domain-save")) {
+      var domainDraft = ui.domainDraft[ui.domainId] || {};
+      var domainOverlay = L.overlayUpdateDomain(SLB.loadOverlay(), ui.domainId, {
+        name: domainDraft.name,
+        meaning: domainDraft.meaning
+      });
+      if (!domainOverlay) {
+        ui.editError = "Give this life area a name and a line.";
+        render();
+        return;
+      }
+      SLB.saveOverlay(domainOverlay);
+      SLB.reindex();
+      delete ui.domainDraft[ui.domainId];
+      ui.editError = "";
+      render();
       return;
     }
     if (el.hasAttribute("data-edit-save")) {
@@ -694,6 +754,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
       SLB.saveOverlay(L.resetTaskOverlay());
       SLB.reindex();
       ui.editDraft = {};
+      ui.domainDraft = {};
       ui.editError = "";
       ui.resetAsk = false;
       render();
@@ -793,6 +854,7 @@ var MUSIC_APP_URL = "https://debbieashvil-web.github.io/rpm-day/music/";
     if (t.hasAttribute("data-sync-email")) syncUi.email = t.value;
     if (t.hasAttribute("data-add-label")) ui.addDraft.label = t.value;
     if (t.hasAttribute("data-add-points")) ui.addDraft.points = t.value;
+    if (t.hasAttribute("data-domain-name") || t.hasAttribute("data-domain-meaning")) captureDomain();
     var row = t.closest && t.closest("[data-edit-id]");
     if (row && (t.hasAttribute("data-edit-label") || t.hasAttribute("data-edit-points"))) {
       var id = row.getAttribute("data-edit-id");

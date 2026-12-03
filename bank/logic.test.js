@@ -623,6 +623,12 @@ const ctx = { byId: byId, scoring: scoring };
   assert.strictEqual(L.syncAllowed("avi"), false);
   assert.strictEqual(L.showSeed(""), true);
   assert.strictEqual(L.showSeed("avi"), false);
+  assert.strictEqual(L.showMusicCard(""), true);
+  assert.strictEqual(L.showMusicCard("avi"), false);
+  assert.strictEqual(L.celebrate("", "career"), "Leave a kind note for a family you teach.");
+  assert.strictEqual(L.celebrate("avi", "career"), "Leave a kind note for someone you work with.");
+  assert.strictEqual(L.celebrate("avi", "music-creativity"), "Make one small thing, just for you.");
+  assert.strictEqual(L.celebrate("", "music-creativity"), "Hum one line, just for you.");
   assert.deepStrictEqual(L.profileTabs(""), ["today", "week", "bank"]);
   assert.deepStrictEqual(L.profileTabs("avi"), ["bank"]);
   assert.strictEqual(L.tasksUrlFor("", "tasks.json"), "tasks.json");
@@ -732,6 +738,62 @@ const ctx = { byId: byId, scoring: scoring };
   L.recompute(s2);
   assert.strictEqual(s2.entries[0].points, 10);
   assert.strictEqual(s2.meters.home, 60);
+}
+
+// A named player's catalog wording replaces the built-in line. An edit stays on the overlay.
+{
+  const general = require("./tasks-general.json");
+  const personal = {
+    body: "Moving, lifting, fueling, and stretching.",
+    finances: "Moves toward debt-free, savings, and a place of your own.",
+    career: "Teaching, the studio, the game, and making things.",
+    "self-care": "Rest, care, sleep, and feeding the mind.",
+    "music-creativity": "Voice, instruments, songs, and any creating.",
+    faith: "Shabbos, learning, prayer, and gratitude."
+  };
+  const shared = {
+    body: "Moving, fueling, and resting.",
+    finances: "Bills, saving, and money choices.",
+    career: "The work you do and the work you want.",
+    "self-care": "Rest, care, sleep, and quiet.",
+    "music-creativity": "Making something of your own.",
+    faith: "Practice, rest, and gratitude."
+  };
+  Object.keys(shared).forEach(function (id) {
+    const row = general.domains.find(function (d) { return d.id === id; });
+    assert.strictEqual(row.meaning, shared[id], id);
+    assert.strictEqual(L.domain(id).meaning, personal[id], id);
+    assert.strictEqual(L.presentDomain(id, row).meaning, shared[id], id);
+    assert.strictEqual(L.presentDomain(id, null).meaning, personal[id], id);
+  });
+  const faith = general.domains.find(function (d) { return d.id === "faith"; });
+  const snap = JSON.stringify(general);
+  const before = L.blankTaskOverlay();
+  const renamed = L.overlayUpdateDomain(before, "faith", { name: "Spirit", meaning: "A quiet practice of my own." });
+  assert.ok(renamed);
+  assert.strictEqual(JSON.stringify(before), JSON.stringify(L.blankTaskOverlay()));
+  assert.strictEqual(renamed.domains.faith.name, "Spirit");
+  assert.strictEqual(renamed.domains.faith.meaning, "A quiet practice of my own.");
+  const viewed = L.applyTaskOverlay(general, renamed).find(function (d) { return d.id === "faith"; });
+  assert.strictEqual(viewed.name, "Spirit");
+  assert.strictEqual(viewed.meaning, "A quiet practice of my own.");
+  assert.strictEqual(L.presentDomain("faith", viewed).name, "Spirit");
+  assert.strictEqual(L.presentDomain("faith", viewed).meaning, "A quiet practice of my own.");
+  assert.strictEqual(JSON.stringify(general), snap);
+  assert.strictEqual(faith.name, "Faith");
+  assert.strictEqual(faith.meaning, shared.faith);
+  const back = L.applyTaskOverlay(general, L.resetTaskOverlay()).find(function (d) { return d.id === "faith"; });
+  assert.strictEqual(back.name, "Faith");
+  assert.strictEqual(back.meaning, shared.faith);
+  assert.strictEqual(L.overlayUpdateDomain(before, "nope", { name: "Spirit", meaning: "A quiet practice of my own." }), null);
+  assert.strictEqual(L.overlayUpdateDomain(before, "faith", { name: " ", meaning: "A line." }), null);
+  assert.strictEqual(L.overlayUpdateDomain(before, "faith", { name: "Spirit", meaning: " " }), null);
+  const longMeaning = "A quiet line. ".repeat(20);
+  const clipped = L.overlayUpdateDomain(before, "career", { name: "Work", meaning: longMeaning });
+  assert.strictEqual(clipped.domains.career.meaning.length, 120);
+  const round = L.ensureTaskOverlay(JSON.parse(JSON.stringify(renamed)));
+  assert.strictEqual(round.domains.faith.name, "Spirit");
+  assert.strictEqual(L.ensureTaskOverlay({ version: 1, added: [], edits: {}, hidden: {} }).domains.faith, undefined);
 }
 
 // The shared catalog uses the same coins and the general task list.
@@ -889,7 +951,14 @@ const ctx = { byId: byId, scoring: scoring };
   assert.ok(bankHtml.indexOf("slb.lastplayer") >= 0);
   assert.ok(bankHtml.indexOf('href="manifest.webmanifest"') >= 0);
   assert.ok(bankApp.indexOf("Edit tasks") >= 0);
+  assert.ok(bankApp.indexOf("Edit tasks and domains") >= 0);
   assert.ok(bankApp.indexOf("Reset to default tasks") >= 0);
+  assert.ok(bankApp.indexOf("data-domain-save") >= 0);
+  assert.ok(bankApp.indexOf("data-domain-name") >= 0);
+  assert.ok(bankApp.indexOf("data-domain-meaning") >= 0);
+  assert.ok(bankApp.indexOf("presentDomain") >= 0);
+  assert.ok(bankApp.indexOf("showMusicCard") >= 0);
+  assert.ok(bankApp.indexOf("L.celebrate") >= 0);
   assert.ok(bankApp.indexOf("syncAllowed") >= 0);
   assert.ok(bankApp.indexOf("showSeed") >= 0);
   assert.ok(bankApp.indexOf('profileKey("slb.planchecks.v1"') >= 0);
@@ -955,6 +1024,7 @@ const ctx = { byId: byId, scoring: scoring };
   assert.strictEqual(planButtonSrc.indexOf('"+'), -1);
   assert.ok(planButtonSrc.indexOf('on ? "✓" : ""') >= 0);
   const musicCardSrc = bankApp.slice(bankApp.indexOf("function musicCard"), bankApp.indexOf("function renderToday"));
+  assert.ok(musicCardSrc.indexOf("showMusicCard") >= 0);
   assert.strictEqual(musicCardSrc.indexOf("✓ +"), -1);
   assert.strictEqual(musicCardSrc.indexOf("tap.points"), -1);
   assert.strictEqual(musicCardSrc.indexOf("Music full"), -1);
@@ -1003,7 +1073,8 @@ const ctx = { byId: byId, scoring: scoring };
     assert.strictEqual(JSON.stringify(weekFile).indexOf(name), -1, name);
   });
   const sw = fs.readFileSync(path.join(__dirname, "sw.js"), "utf8");
-  assert.ok(sw.indexOf("slb-static-v12") >= 0);
+  assert.ok(sw.indexOf("slb-static-v13") >= 0);
+  assert.strictEqual(sw.indexOf("slb-static-v12"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v11"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v10"), -1);
   assert.strictEqual(sw.indexOf("slb-static-v9"), -1);
