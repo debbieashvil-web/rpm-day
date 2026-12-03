@@ -32,6 +32,19 @@
     home: "Stand in the room and enjoy it."
   };
 
+  /* Named players see these lines. The original profile keeps CELEBRATE. */
+  var CELEBRATE_GENERAL = {
+    resilience: "Tell someone you did the hard thing.",
+    body: "Step outside for one easy minute.",
+    finances: "Write down what this opens.",
+    career: "Leave a kind note for someone you work with.",
+    "self-care": "Sit a minute with something warm.",
+    "music-creativity": "Make one small thing, just for you.",
+    "kindness-connection": "Send one kind message.",
+    faith: "Name three things you are glad for.",
+    home: "Stand in the room and enjoy it."
+  };
+
   var TRACKS = { voice: "Voice", piano: "Piano", guitar: "Guitar", book1: "Book 1" };
 
   /* Voice, piano, guitar, and tired-day voice are a checklist.
@@ -792,6 +805,36 @@
     return !normalizePlayer(player);
   }
 
+  /* The practice card is the original profile's. A named player does not get it. */
+  function showMusicCard(player) {
+    return !normalizePlayer(player);
+  }
+
+  function celebrate(player, domainId) {
+    var id = String(domainId || "");
+    if (normalizePlayer(player)) return CELEBRATE_GENERAL[id] || "";
+    return CELEBRATE[id] || "";
+  }
+
+  /* Catalog wording wins when a task file has it. Otherwise the built-in line stays. */
+  function presentDomain(base, catalogDomain) {
+    var dom = base && typeof base === "object" ? base : domain(base);
+    if (!dom) return null;
+    var cat = catalogDomain && typeof catalogDomain === "object" ? catalogDomain : null;
+    var name = cat && cat.name != null ? String(cat.name).trim().slice(0, 40) : "";
+    var coin = cat && cat.coin != null ? String(cat.coin).trim().slice(0, 40) : "";
+    var meaning = cat && cat.meaning != null ? String(cat.meaning).trim().slice(0, 120) : "";
+    var fill = cat && Number(cat.fill) > 0 ? Number(cat.fill) : dom.fill;
+    return {
+      id: dom.id,
+      name: name || dom.name,
+      coin: coin || dom.coin,
+      fill: fill,
+      enamel: dom.enamel,
+      meaning: meaning || dom.meaning
+    };
+  }
+
   function profileTabs(player) {
     return normalizePlayer(player) ? ["bank"] : ["today", "week", "bank"];
   }
@@ -818,7 +861,7 @@
   }
 
   function blankTaskOverlay() {
-    return { version: 1, added: [], edits: {}, hidden: {} };
+    return { version: 1, added: [], edits: {}, hidden: {}, domains: {} };
   }
 
   function ensureTaskOverlay(overlay) {
@@ -861,6 +904,16 @@
     Object.keys(hidden).forEach(function (id) {
       if (id && hidden[id]) next.hidden[id] = true;
     });
+    var domains = overlay.domains && typeof overlay.domains === "object" && !Array.isArray(overlay.domains) ? overlay.domains : {};
+    Object.keys(domains).forEach(function (id) {
+      if (!domain(id)) return;
+      var spec = domains[id];
+      if (!spec || typeof spec !== "object") return;
+      var name = spec.name != null ? String(spec.name).trim().slice(0, 40) : "";
+      var meaning = spec.meaning != null ? String(spec.meaning).trim().slice(0, 120) : "";
+      if (!name || !meaning) return;
+      next.domains[id] = { name: name, meaning: meaning };
+    });
     return next;
   }
 
@@ -888,6 +941,18 @@
     var edit = { label: label };
     if (!bonus) edit.points = points;
     next.edits[taskId] = edit;
+    return next;
+  }
+
+  /* Rename a life area and the line under its coin. The coin picture and fill stay. */
+  function overlayUpdateDomain(overlay, id, spec) {
+    spec = spec || {};
+    if (!domain(id)) return null;
+    var name = String(spec.name || "").trim().slice(0, 40);
+    var meaning = String(spec.meaning || "").trim().slice(0, 120);
+    if (!name || !meaning) return null;
+    var next = ensureTaskOverlay(overlay);
+    next.domains[id] = { name: name, meaning: meaning };
     return next;
   }
 
@@ -960,6 +1025,11 @@
         t.domainId = d.id;
         d.tasks.push(t);
       });
+      var wording = clean.domains[d.id];
+      if (wording) {
+        if (wording.name) d.name = wording.name;
+        if (wording.meaning) d.meaning = wording.meaning;
+      }
     });
     return domains;
   }
@@ -1027,6 +1097,9 @@
     resolvePlayer: resolvePlayer,
     syncAllowed: syncAllowed,
     showSeed: showSeed,
+    showMusicCard: showMusicCard,
+    celebrate: celebrate,
+    presentDomain: presentDomain,
     profileTabs: profileTabs,
     tasksUrlFor: tasksUrlFor,
     manifestStart: manifestStart,
@@ -1034,6 +1107,7 @@
     ensureTaskOverlay: ensureTaskOverlay,
     resetTaskOverlay: resetTaskOverlay,
     overlayUpdate: overlayUpdate,
+    overlayUpdateDomain: overlayUpdateDomain,
     overlayAdd: overlayAdd,
     overlayHide: overlayHide,
     overlayRestore: overlayRestore,
