@@ -1,25 +1,21 @@
 {
- "date": "2026-12-01",
- "title": "Tue Dec 1",
- "tag": "Back in motion Tuesday: legs, voice, and one brave income step 💪",
- "result": "Ease back into training, keep the vocals streak, and protect my income and creative time.",
+ "date": "2026-12-04",
+ "title": "Fri Dec 4",
+ "tag": "Move, prep, pack, go 🍩",
+ "result": "Move my body, finish the donut prep in one quick sprint, and head out to the weekend calm and ready.",
  "why": "A healthy, energized body, a romantic relationship, reaching millions with my music, and a deep connection with my Creator. 💛",
  "musts": [
   {
-   "label": "Vocals (10-min version counts)",
-   "domainId": "music-creativity"
-  },
-  {
-   "label": "Human Garage + lower-body gym (easy if still recovering)",
+   "label": "Body: walk, gym, Human Garage",
    "domainId": "body"
   },
   {
-   "label": "Income hour after lunch: Bank Game",
-   "domainId": "career"
+   "label": "15-min creative sprint: one-take clip",
+   "domainId": "music-creativity"
   },
   {
-   "label": "Creative block 45 min, afternoon",
-   "domainId": "music-creativity"
+   "label": "15-min prep sprint, packed and out by 1 PM",
+   "domainId": "home"
   }
  ],
  "sections": [
@@ -30,23 +26,18 @@
    "items": [
     [
      "m0",
-     "Morning",
-     "Vocals 🎤, 10-min version counts (Songbird)"
+     "7:30 AM",
+     "Walk, then gym + Human Garage 🏋️ (Ember)"
     ],
     [
      "m1",
-     "9:00 AM",
-     "Human Garage + lower-body gym 💪 (Ember)"
+     "11:00 AM",
+     "15-min creative sprint: film one take 🎥 (Songbird)"
     ],
     [
      "m2",
-     "2:00 PM",
-     "Income hour: Bank Game 🪙 (Teacher's Bell)"
-    ],
-    [
-     "m3",
-     "3:30 PM",
-     "Creative block, 45 min 🎬 (Songbird)"
+     "11:30 AM",
+     "15-min prep sprint, out by 1 PM 🍩 (Oak)"
     ]
    ]
   },
@@ -57,63 +48,58 @@
    "items": [
     [
      "s0",
-     "7:30 AM",
-     "Hour of Power walk 🌅 (Ember)"
+     "7:00 AM",
+     "Wake, water, breakfast 💧 (Ember)"
     ],
     [
      "s1",
-     "8:30 AM",
-     "Vocals 🎤 (Songbird)"
+     "7:30 AM",
+     "Morning walk 🚶 (Ember)"
     ],
     [
      "s2",
      "9:00 AM",
-     "Human Garage + lower-body gym 💪 (Ember)"
+     "Gym: lower or full-body finisher 🏋️ (Ember)"
     ],
     [
      "s3",
-     "10:35 AM",
-     "One phone call 📞 (Still Water)"
+     "10:15 AM",
+     "Human Garage + shower 🧘 (Ember)"
     ],
     [
      "s4",
-     "12:30 PM",
-     "Appointment 📅 (Still Water)"
+     "10:45 AM",
+     "Quick stop: sprinkles + pudding mix 🛒 (Oak)"
     ],
     [
      "s5",
-     "1:30 PM",
-     "Lunch 🥗 (Ember)"
+     "11:00 AM",
+     "15-min creative sprint 🎥 (Songbird)"
     ],
     [
      "s6",
-     "2:00 PM",
-     "Income hour: Bank Game 🪙 (Teacher's Bell)"
+     "11:30 AM",
+     "Prep sprint: custard + sprinkles 🍩 (Oak)"
     ],
     [
      "s7",
-     "3:30 PM",
-     "Creative block, 45 min 🎬 (Songbird)"
+     "12:00 PM",
+     "Lunch, pack the car 🥗 (Ember)"
     ],
     [
      "s8",
-     "5:00 PM",
-     "Lesson 🎹 (Teacher's Bell)"
+     "1:00 PM",
+     "Leave for the weekend event 🚗"
     ],
     [
      "s9",
      "Evening",
-     "Piano or guitar, 10 min 🎸 (Songbird)"
+     "Shabbos ritual, light and cozy 🕯️ (Faith)"
     ],
     [
      "s10",
-     "Evening",
-     "One real connection 💛 (Warm Bread)"
-    ],
-    [
-     "s11",
-     "11:30 PM",
-     "Lights out 😴 (Still Water)"
+     "Late",
+     "Sleep when you can 😴 (Still Water)"
     ]
    ]
   },
@@ -124,18 +110,23 @@
    "items": [
     [
      "l1",
-     "Wed",
-     "Appointment + paperwork 📅 (Still Water)"
+     "Before Mon",
+     "One quick money decision 📝 (Oak)"
     ],
     [
      "l2",
-     "Thu",
-     "Appointment 📅 (Still Water)"
+     "By Sun",
+     "Collect lesson payments 📝 (Teacher's Bell)"
     ],
     [
      "l3",
-     "This week",
-     "Two real connections 💛 (Warm Bread)"
+     "Sun",
+     "Drive home, two lessons 🎹 (Teacher's Bell)"
+    ],
+    [
+     "l4",
+     "This weekend",
+     "One real connection 💛 (Warm Bread)"
     ]
    ]
   }
