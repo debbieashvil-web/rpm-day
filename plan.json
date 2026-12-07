@@ -1,21 +1,21 @@
 {
- "date": "2026-12-04",
- "title": "Fri Dec 4",
- "tag": "Move, prep, pack, go 🍩",
- "result": "Move my body, finish the donut prep in one quick sprint, and head out to the weekend calm and ready.",
- "why": "A healthy, energized body, a romantic relationship, reaching millions with my music, and a deep connection with my Creator. 💛",
+ "date": "2026-12-07",
+ "title": "Mon Dec 7",
+ "tag": "Monday: two sprints and Chanukah light 🕎",
+ "result": "Body strong, two 15-minute sprints every weekday, Chanukah light every night, and land by midnight.",
+ "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk, gym, Human Garage",
+   "label": "Body: walk + gym or Human Garage",
    "domainId": "body"
   },
   {
-   "label": "15-min creative sprint: one-take clip",
-   "domainId": "music-creativity"
+   "label": "15-min income sprint",
+   "domainId": "career"
   },
   {
-   "label": "15-min prep sprint, packed and out by 1 PM",
-   "domainId": "home"
+   "label": "15-min creative sprint",
+   "domainId": "music-creativity"
   }
  ],
  "sections": [
@@ -26,18 +26,18 @@
    "items": [
     [
      "m0",
-     "7:30 AM",
-     "Walk, then gym + Human Garage 🏋️ (Ember)"
+     "Today",
+     "Body: walk + gym or Human Garage (Ember)"
     ],
     [
      "m1",
-     "11:00 AM",
-     "15-min creative sprint: film one take 🎥 (Songbird)"
+     "Today",
+     "15-min income sprint (Teacher's Bell)"
     ],
     [
      "m2",
-     "11:30 AM",
-     "15-min prep sprint, out by 1 PM 🍩 (Oak)"
+     "Today",
+     "15-min creative sprint (Songbird)"
     ]
    ]
   },
@@ -48,85 +48,43 @@
    "items": [
     [
      "s0",
-     "7:00 AM",
-     "Wake, water, breakfast 💧 (Ember)"
+     "7:30 AM",
+     "Hour of Power walk 🌅 (Ember)"
     ],
     [
      "s1",
-     "7:30 AM",
-     "Morning walk 🚶 (Ember)"
+     "10:00 AM",
+     "Appointment (call) 📞"
     ],
     [
      "s2",
-     "9:00 AM",
-     "Gym: lower or full-body finisher 🏋️ (Ember)"
+     "11:00 AM",
+     "Gym 💪 (Ember)"
     ],
     [
      "s3",
-     "10:15 AM",
-     "Human Garage + shower 🧘 (Ember)"
+     "1:30 PM",
+     "⭐ 15-min income sprint 🪙 (Teacher's Bell)"
     ],
     [
      "s4",
-     "10:45 AM",
-     "Quick stop: sprinkles + pudding mix 🛒 (Oak)"
+     "3:00 PM",
+     "⭐ 15-min creative sprint 🎥 (Songbird)"
     ],
     [
      "s5",
-     "11:00 AM",
-     "15-min creative sprint 🎥 (Songbird)"
+     "Evening",
+     "Human Garage 💪 (Ember)"
     ],
     [
      "s6",
-     "11:30 AM",
-     "Prep sprint: custard + sprinkles 🍩 (Oak)"
+     "After dark",
+     "Chanukah candles 🕎 (Candlelight)"
     ],
     [
      "s7",
-     "12:00 PM",
-     "Lunch, pack the car 🥗 (Ember)"
-    ],
-    [
-     "s8",
-     "1:00 PM",
-     "Leave for the weekend event 🚗"
-    ],
-    [
-     "s9",
-     "Evening",
-     "Shabbos ritual, light and cozy 🕯️ (Faith)"
-    ],
-    [
-     "s10",
-     "Late",
-     "Sleep when you can 😴 (Still Water)"
-    ]
-   ]
-  },
-  {
-   "name": "🗂️ Later this week",
-   "color": "#6B7280",
-   "tint": "#F3F4F6",
-   "items": [
-    [
-     "l1",
-     "Before Mon",
-     "One quick money decision 📝 (Oak)"
-    ],
-    [
-     "l2",
-     "By Sun",
-     "Collect lesson payments 📝 (Teacher's Bell)"
-    ],
-    [
-     "l3",
-     "Sun",
-     "Drive home, two lessons 🎹 (Teacher's Bell)"
-    ],
-    [
-     "l4",
-     "This weekend",
-     "One real connection 💛 (Warm Bread)"
+     "11:30 PM",
+     "Phone on the charger, lights out by midnight 😴 (Still Water)"
     ]
    ]
   }
