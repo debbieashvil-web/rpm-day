@@ -1,8 +1,8 @@
 {
- "date": "2026-12-07",
- "title": "Mon Dec 7",
- "tag": "Monday: two sprints and Chanukah light 🕎",
- "result": "Body strong, two 15-minute sprints every weekday, Chanukah light every night, and land by midnight.",
+ "date": "2026-12-08",
+ "title": "Tue Dec 8",
+ "tag": "Tuesday: two sprints and Chanukah light 🕎",
+ "result": "Body strong, two 10-minute sprints every weekday, Chanukah light every night, and land by midnight.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
@@ -10,11 +10,11 @@
    "domainId": "body"
   },
   {
-   "label": "15-min income sprint",
+   "label": "10-min income sprint",
    "domainId": "career"
   },
   {
-   "label": "15-min creative sprint",
+   "label": "10-min creative sprint",
    "domainId": "music-creativity"
   }
  ],
@@ -32,12 +32,12 @@
     [
      "m1",
      "Today",
-     "15-min income sprint (Teacher's Bell)"
+     "10-min income sprint (Teacher's Bell)"
     ],
     [
      "m2",
      "Today",
-     "15-min creative sprint (Songbird)"
+     "10-min creative sprint (Songbird)"
     ]
    ]
   },
@@ -53,28 +53,28 @@
     ],
     [
      "s1",
-     "10:00 AM",
-     "Appointment (call) 📞"
-    ],
-    [
-     "s2",
-     "11:00 AM",
+     "9:00 AM",
      "Gym 💪 (Ember)"
     ],
     [
+     "s2",
+     "1:00 PM",
+     "⭐ 10-min income sprint 🪙 (Teacher's Bell)"
+    ],
+    [
      "s3",
-     "1:30 PM",
-     "⭐ 15-min income sprint 🪙 (Teacher's Bell)"
+     "3:00 PM",
+     "⭐ 10-min creative sprint 🎥 (Songbird)"
     ],
     [
      "s4",
-     "3:00 PM",
-     "⭐ 15-min creative sprint 🎥 (Songbird)"
+     "4:15 PM",
+     "First lesson with a new student 🎹 (Teacher's Bell)"
     ],
     [
      "s5",
-     "Evening",
-     "Human Garage 💪 (Ember)"
+     "5:00 PM",
+     "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s6",
