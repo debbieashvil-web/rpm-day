@@ -1,12 +1,12 @@
 {
- "date": "2026-12-08",
- "title": "Tue Dec 8",
- "tag": "Tuesday: two sprints and Chanukah light 🕎",
+ "date": "2026-12-09",
+ "title": "Wed Dec 9",
+ "tag": "Wednesday: two sprints and Chanukah light 🕎",
  "result": "Body strong, two 10-minute sprints every weekday, Chanukah light every night, and land by midnight.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk + gym or Human Garage",
+   "label": "Body: walk + Human Garage",
    "domainId": "body"
   },
   {
@@ -27,7 +27,7 @@
     [
      "m0",
      "Today",
-     "Body: walk + gym or Human Garage (Ember)"
+     "Body: walk + Human Garage (Ember)"
     ],
     [
      "m1",
@@ -49,55 +49,40 @@
     [
      "s0",
      "7:30 AM",
-     "Hour of Power walk 🌅 ✅ done (Ember)"
+     "Hour of Power walk 🌅 (Ember)"
     ],
     [
      "s1",
      "9:00 AM",
-     "Gym: lower body 💪 (Ember)"
-    ],
-    [
-     "s2",
-     "After gym",
-     "Human Garage 🧘 (Ember)"
-    ],
-    [
-     "s3",
-     "12:30 PM",
-     "Appointment (Still Water)"
-    ],
-    [
-     "s4",
-     "1:00 PM",
-     "⭐ 10-min income sprint 🪙 (Teacher's Bell)"
-    ],
-    [
-     "s5",
-     "2:20 PM",
-     "Appointment (Still Water)"
-    ],
-    [
-     "s6",
-     "3:00 PM",
      "⭐ 10-min creative sprint 🎥 (Songbird)"
     ],
     [
-     "s7",
-     "4:15 PM",
-     "First lesson with a new student 🎹 (Teacher's Bell)"
+     "s2",
+     "Morning",
+     "Human Garage + easy stretch 💪 (Ember)"
     ],
     [
-     "s8",
-     "5:00 PM",
+     "s3",
+     "1:30 PM",
+     "⭐ 10-min income sprint 🪙 (Teacher's Bell)"
+    ],
+    [
+     "s4",
+     "5:45 PM",
+     "Lesson 🎸 (Teacher's Bell)"
+    ],
+    [
+     "s5",
+     "6:30 PM",
      "Lesson 🎹 (Teacher's Bell)"
     ],
     [
-     "s9",
+     "s6",
      "After dark",
      "Chanukah candles 🕎 (Candlelight)"
     ],
     [
-     "s10",
+     "s7",
      "11:30 PM",
      "Phone on the charger, lights out by midnight 😴 (Still Water)"
     ]
