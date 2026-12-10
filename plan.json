@@ -1,12 +1,12 @@
 {
- "date": "2026-12-09",
- "title": "Wed Dec 9",
- "tag": "Wednesday: two sprints and Chanukah light 🕎",
+ "date": "2026-12-10",
+ "title": "Thu Dec 10",
+ "tag": "Thursday: two sprints and Chanukah light 🕎",
  "result": "Body strong, two 10-minute sprints every weekday, Chanukah light every night, and land by midnight.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk + Human Garage",
+   "label": "Body: walk + gym + Human Garage",
    "domainId": "body"
   },
   {
@@ -27,7 +27,7 @@
     [
      "m0",
      "Today",
-     "Body: walk + Human Garage (Ember)"
+     "Body: walk + gym + Human Garage (Ember)"
     ],
     [
      "m1",
@@ -54,37 +54,52 @@
     [
      "s1",
      "9:00 AM",
-     "⭐ 10-min creative sprint 🎥 (Songbird)"
+     "Gym 💪 (Ember)"
     ],
     [
      "s2",
-     "Morning",
-     "Human Garage + easy stretch 💪 (Ember)"
+     "After gym",
+     "Human Garage + real breakfast (Ember)"
     ],
     [
      "s3",
-     "1:30 PM",
-     "⭐ 10-min income sprint 🪙 (Teacher's Bell)"
+     "Late morning",
+     "Open 🌿"
     ],
     [
      "s4",
-     "5:45 PM",
-     "Lesson 🎸 (Teacher's Bell)"
+     "1:00 PM",
+     "⭐ 10-min income sprint: a few friendly outreach texts 🪙 (Teacher's Bell)"
     ],
     [
      "s5",
-     "6:30 PM",
-     "Lesson 🎹 (Teacher's Bell)"
+     "3:00 PM",
+     "⭐ 10-min creative sprint: print + cut the game kit 🎥 (Songbird)"
     ],
     [
      "s6",
+     "6:00 PM",
+     "Lesson 🎹 (Teacher's Bell)"
+    ],
+    [
+     "s7",
+     "6:35 PM",
+     "Lesson 🎹 (Teacher's Bell)"
+    ],
+    [
+     "s8",
      "After dark",
      "Chanukah candles 🕎 (Candlelight)"
     ],
     [
-     "s7",
+     "s9",
+     "10:30 PM",
+     "Drop today's coins in the bank 🪙, then phone on the charger (Still Water)"
+    ],
+    [
+     "s10",
      "11:30 PM",
-     "Phone on the charger, lights out by midnight 😴 (Still Water)"
+     "Lights out 😴 Sleep is how I win tomorrow"
     ]
    ]
   }
