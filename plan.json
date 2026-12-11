@@ -1,105 +1,77 @@
 {
- "date": "2026-12-10",
- "title": "Thu Dec 10",
- "tag": "Thursday: two sprints and Chanukah light 🕎",
- "result": "Body strong, two 10-minute sprints every weekday, Chanukah light every night, and land by midnight.",
+ "date": "2026-12-11",
+ "title": "Friday, Dec 11",
+ "tag": "Friday",
+ "result": "Body strong, a few calls done, two 10-minute sprints, a cozy start to Shabbos.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk + gym + Human Garage",
+   "label": "Body: walk + gym + Human Garage (Ember)",
    "domainId": "body"
   },
   {
-   "label": "10-min income sprint",
+   "label": "10-min income sprint (Teacher's Bell)",
    "domainId": "career"
   },
   {
-   "label": "10-min creative sprint",
+   "label": "10-min creative sprint (Songbird)",
    "domainId": "music-creativity"
   }
  ],
  "sections": [
   {
-   "name": "⭐ Musts",
-   "color": "#7C3AED",
-   "tint": "#F1E9FF",
+   "id": "day",
+   "label": "Today",
    "items": [
     [
-     "m0",
-     "Today",
-     "Body: walk + gym + Human Garage (Ember)"
-    ],
-    [
-     "m1",
-     "Today",
-     "10-min income sprint (Teacher's Bell)"
-    ],
-    [
-     "m2",
-     "Today",
-     "10-min creative sprint (Songbird)"
-    ]
-   ]
-  },
-  {
-   "name": "📅 Today's schedule",
-   "color": "#FF8A00",
-   "tint": "#FFF1DE",
-   "items": [
-    [
-     "s0",
+     "h1",
      "7:30 AM",
      "Hour of Power walk 🌅 (Ember)"
     ],
     [
-     "s1",
+     "h2",
      "9:00 AM",
-     "Gym 💪 (Ember)"
+     "Gym: lower body 💪 (Ember)"
     ],
     [
-     "s2",
+     "h3",
      "After gym",
-     "Human Garage + real breakfast (Ember)"
+     "Human Garage (Ember)"
     ],
     [
-     "s3",
+     "h4",
      "Late morning",
-     "Open 🌿"
+     "Three phone calls, one at a time 📞 (Resilience)"
     ],
     [
-     "s4",
-     "1:00 PM",
-     "⭐ 10-min income sprint: a few friendly outreach texts 🪙 (Teacher's Bell)"
+     "h5",
+     "After lunch",
+     "⭐ 10-min income sprint 🪙 (Teacher's Bell)"
     ],
     [
-     "s5",
-     "3:00 PM",
-     "⭐ 10-min creative sprint: print + cut the game kit 🎥 (Songbird)"
+     "h6",
+     "Afternoon",
+     "⭐ 10-min creative sprint 🎥 (Songbird)"
     ],
     [
-     "s6",
-     "6:00 PM",
-     "Lesson 🎹 (Teacher's Bell)"
+     "h7",
+     "Before leaving",
+     "Quick room reset + water bottles 💧 (Self-Care)"
     ],
     [
-     "s7",
-     "6:35 PM",
-     "Lesson 🎹 (Teacher's Bell)"
+     "h8",
+     "Open",
+     "Open time. Rest, drive, no pressure 🌿"
     ],
     [
-     "s8",
-     "After dark",
-     "Chanukah candles 🕎 (Candlelight)"
+     "h9",
+     "Before sundown",
+     "Shabbos candles 🕯️ (Candlelight)"
     ],
     [
-     "s9",
+     "h10",
      "10:30 PM",
-     "Drop today's coins in the bank 🪙, then phone on the charger (Still Water)"
-    ],
-    [
-     "s10",
-     "11:30 PM",
-     "Lights out 😴 Sleep is how I win tomorrow"
+     "Cozy wind-down, lights out 😴 (Still Water)"
     ]
    ]
   }
