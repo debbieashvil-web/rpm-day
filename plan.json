@@ -1,77 +1,75 @@
 {
- "date": "2026-12-11",
- "title": "Friday, Dec 11",
- "tag": "Friday",
- "result": "Body strong, a few calls done, two 10-minute sprints, a cozy start to Shabbos.",
+ "date": "2026-12-12",
+ "title": "Sat Dec 12",
+ "tag": "Shabbos, cozy and light 🕯️",
+ "result": "A restful Shabbos with a little Hour of Power and a few cozy wins.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk + gym + Human Garage (Ember)",
+   "label": "Shabbos ritual",
+   "domainId": "faith"
+  },
+  {
+   "label": "Hour of Power (light walk)",
    "domainId": "body"
   },
   {
-   "label": "10-min income sprint (Teacher's Bell)",
-   "domainId": "career"
-  },
-  {
-   "label": "10-min creative sprint (Songbird)",
-   "domainId": "music-creativity"
+   "label": "One cozy moment of real connection",
+   "domainId": "kindness"
   }
  ],
  "sections": [
   {
-   "id": "day",
-   "label": "Today",
+   "name": "⭐ Musts",
+   "color": "#7C3AED",
+   "tint": "#F1E9FF",
    "items": [
     [
-     "h1",
-     "7:30 AM",
-     "Hour of Power walk 🌅 (Ember)"
+     "m1",
+     "Morning",
+     "Shabbos ritual 🕯️ (Candlelight)"
     ],
     [
-     "h2",
-     "9:00 AM",
-     "Gym: lower body 💪 (Ember)"
+     "m2",
+     "Midday",
+     "Hour of Power, a light walk 🌅 (Ember)"
     ],
     [
-     "h3",
-     "After gym",
-     "Human Garage (Ember)"
+     "m3",
+     "Anytime",
+     "One cozy moment of real connection 💛 (Warm Bread)"
+    ]
+   ]
+  },
+  {
+   "name": "📅 Today's schedule",
+   "color": "#FF8A00",
+   "tint": "#FFF1DE",
+   "items": [
+    [
+     "s1",
+     "Morning",
+     "Sleep in a little, slow breakfast 🥣"
     ],
     [
-     "h4",
-     "Late morning",
-     "Three phone calls, one at a time 📞 (Resilience)"
+     "s2",
+     "Midday",
+     "Hour of Power, light and easy 🌅 (Ember)"
     ],
     [
-     "h5",
-     "After lunch",
-     "⭐ 10-min income sprint 🪙 (Teacher's Bell)"
-    ],
-    [
-     "h6",
+     "s3",
      "Afternoon",
-     "⭐ 10-min creative sprint 🎥 (Songbird)"
+     "Open 🌿"
     ],
     [
-     "h7",
-     "Before leaving",
-     "Quick room reset + water bottles 💧 (Self-Care)"
+     "s4",
+     "After Shabbos",
+     "Havdalah 🕯️ (Candlelight)"
     ],
     [
-     "h8",
-     "Open",
-     "Open time. Rest, drive, no pressure 🌿"
-    ],
-    [
-     "h9",
-     "Before sundown",
-     "Shabbos candles 🕯️ (Candlelight)"
-    ],
-    [
-     "h10",
-     "10:30 PM",
-     "Cozy wind-down, lights out 😴 (Still Water)"
+     "s5",
+     "Evening",
+     "Easy wind-down, lights out by 11:30 PM 😴 (Still Water)"
     ]
    ]
   }
