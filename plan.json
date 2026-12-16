@@ -1,21 +1,21 @@
 {
- "date": "2026-12-12",
- "title": "Sat Dec 12",
- "tag": "Shabbos, cozy and light 🕯️",
- "result": "A restful Shabbos with a little Hour of Power and a few cozy wins.",
+ "date": "2026-12-16",
+ "title": "Wed Dec 16",
+ "tag": "Recovery + lesson day 🌿",
+ "result": "Easy recovery movement, one 10-minute creative and one 10-minute income step, two lessons, and lights out on time.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Shabbos ritual",
-   "domainId": "faith"
-  },
-  {
-   "label": "Hour of Power (light walk)",
+   "label": "Body: walk + Human Garage (recovery day)",
    "domainId": "body"
   },
   {
-   "label": "One cozy moment of real connection",
-   "domainId": "kindness"
+   "label": "Creative block (10 min)",
+   "domainId": "music"
+  },
+  {
+   "label": "Income block (10 min) after lunch",
+   "domainId": "career"
   }
  ],
  "sections": [
@@ -26,18 +26,18 @@
    "items": [
     [
      "m1",
-     "Morning",
-     "Shabbos ritual 🕯️ (Candlelight)"
+     "Any time",
+     "Walk + Human Garage 💪 (Ember)"
     ],
     [
      "m2",
-     "Midday",
-     "Hour of Power, a light walk 🌅 (Ember)"
+     "11:00 AM",
+     "Creative block, 10 minutes 🎶 (Songbird)"
     ],
     [
      "m3",
-     "Anytime",
-     "One cozy moment of real connection 💛 (Warm Bread)"
+     "After lunch",
+     "Income block, 10 minutes 💼 (Teacher's Bell)"
     ]
    ]
   },
@@ -48,28 +48,68 @@
    "items": [
     [
      "s1",
-     "Morning",
-     "Sleep in a little, slow breakfast 🥣"
+     "7:00 AM",
+     "Wake up, water, real breakfast 🥣"
     ],
     [
      "s2",
-     "Midday",
-     "Hour of Power, light and easy 🌅 (Ember)"
+     "7:30 AM",
+     "Easy recovery walk ☀️ (Ember)"
     ],
     [
      "s3",
+     "Morning",
+     "Appointment, new time TBD 🚗"
+    ],
+    [
+     "s4",
+     "10:30 AM",
+     "One phone call 📞 (Oak)"
+    ],
+    [
+     "s5",
+     "11:00 AM",
+     "Creative block, 10 minutes 🎶 (Songbird)"
+    ],
+    [
+     "s6",
+     "After lunch",
+     "Income block, 10 minutes 💼 (Teacher's Bell)"
+    ],
+    [
+     "s5b",
+     "1:00 PM",
+     "Certification Zoom (1 to 2 PM) 💻"
+    ],
+    [
+     "s7",
+     "Afternoon",
+     "Build the bed frame if it's still waiting 🛏️ (Hearth)"
+    ],
+    [
+     "s8",
      "Afternoon",
      "Open 🌿"
     ],
     [
-     "s4",
-     "After Shabbos",
-     "Havdalah 🕯️ (Candlelight)"
+     "s9",
+     "5:45 PM",
+     "Lesson 🎸 (Teacher's Bell)"
     ],
     [
-     "s5",
+     "s10",
+     "6:30 PM",
+     "Lesson 🎹 (Teacher's Bell)"
+    ],
+    [
+     "s11",
      "Evening",
-     "Easy wind-down, lights out by 11:30 PM 😴 (Still Water)"
+     "Human Garage + quick room reset 🧺 (Ember)"
+    ],
+    [
+     "s12",
+     "10:45 PM",
+     "In bed, phone away, lights out by 11:30 😴 (Still Water)"
     ]
    ]
   }
