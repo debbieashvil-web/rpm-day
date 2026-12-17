@@ -1,12 +1,12 @@
 {
- "date": "2026-12-16",
- "title": "Wed Dec 16",
- "tag": "Recovery + lesson day 🌿",
- "result": "Easy recovery movement, one 10-minute creative and one 10-minute income step, two lessons, and lights out on time.",
+ "date": "2026-12-17",
+ "title": "Thu Dec 17",
+ "tag": "Gym + lesson day 💪🎹",
+ "result": "Walk and gym, one 10-minute creative and one 10-minute income step, lessons, a fun community evening, and lights out on time.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk + Human Garage (recovery day)",
+   "label": "Body: walk + gym + Human Garage",
    "domainId": "body"
   },
   {
@@ -14,7 +14,7 @@
    "domainId": "music"
   },
   {
-   "label": "Income block (10 min) after lunch",
+   "label": "Income block (10 min) right after lunch",
    "domainId": "career"
   }
  ],
@@ -26,18 +26,18 @@
    "items": [
     [
      "m1",
-     "Any time",
-     "Walk + Human Garage 💪 (Ember)"
+     "Morning",
+     "Walk + gym + Human Garage 💪 (Ember)"
     ],
     [
      "m2",
-     "11:00 AM",
+     "3:00 PM",
      "Creative block, 10 minutes 🎶 (Songbird)"
     ],
     [
      "m3",
      "After lunch",
-     "Income block, 10 minutes 💼 (Teacher's Bell)"
+     "Income block, 10 minutes: group class prep 💼 (Teacher's Bell)"
     ]
    ]
   },
@@ -49,42 +49,37 @@
     [
      "s1",
      "7:00 AM",
-     "Wake up, water, real breakfast 🥣"
+     "Wake up, water 💧"
     ],
     [
      "s2",
      "7:30 AM",
-     "Easy recovery walk ☀️ (Ember)"
+     "Morning walk ☀️ (Ember)"
     ],
     [
      "s3",
-     "Morning",
-     "Appointment, new time TBD 🚗"
+     "9:00 AM",
+     "Gym 🏋️ (Ember)"
     ],
     [
      "s4",
-     "10:30 AM",
-     "One phone call 📞 (Oak)"
+     "After gym",
+     "Real breakfast + shake 🥣 (Ember)"
     ],
     [
      "s5",
-     "11:00 AM",
-     "Creative block, 10 minutes 🎶 (Songbird)"
+     "Late morning",
+     "Open 🌿"
     ],
     [
      "s6",
      "After lunch",
-     "Income block, 10 minutes 💼 (Teacher's Bell)"
-    ],
-    [
-     "s5b",
-     "1:00 PM",
-     "Certification Zoom (1 to 2 PM) 💻"
+     "Income block, 10 minutes: group class prep 💼 (Teacher's Bell)"
     ],
     [
      "s7",
-     "Afternoon",
-     "Build the bed frame if it's still waiting 🛏️ (Hearth)"
+     "3:00 PM",
+     "Creative block, 10 minutes 🎶 (Songbird)"
     ],
     [
      "s8",
@@ -93,23 +88,38 @@
     ],
     [
      "s9",
-     "5:45 PM",
-     "Lesson 🎸 (Teacher's Bell)"
+     "4:30 PM",
+     "Lesson, if it's on this week 🎹 (Teacher's Bell)"
     ],
     [
      "s10",
-     "6:30 PM",
+     "5:30 PM",
      "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s11",
-     "Evening",
-     "Human Garage + quick room reset 🧺 (Ember)"
+     "6:00 PM",
+     "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s12",
-     "10:45 PM",
-     "In bed, phone away, lights out by 11:30 😴 (Still Water)"
+     "6:35 PM",
+     "Lesson 🎹 (Teacher's Bell)"
+    ],
+    [
+     "s13",
+     "Evening",
+     "Community night with a friend 🎉 (Warm Bread)"
+    ],
+    [
+     "s14",
+     "Before bed",
+     "Human Garage + quick room reset 🧺 (Ember)"
+    ],
+    [
+     "s15",
+     "10:30 PM",
+     "In bed, phone away, lights out by 11 😴 (Still Water)"
     ]
    ]
   }
