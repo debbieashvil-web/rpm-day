@@ -1,21 +1,21 @@
 {
- "date": "2026-12-17",
- "title": "Thu Dec 17",
- "tag": "Gym + lesson day 💪🎹",
- "result": "Walk and gym, one 10-minute creative and one 10-minute income step, lessons, a fun community evening, and lights out on time.",
+ "date": "2026-12-19",
+ "title": "Sat Dec 19",
+ "tag": "Shabbos, cozy and light 🕯️",
+ "result": "A restful Shabbos with a light Hour of Power, Human Garage, and a few cozy wins.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk + gym + Human Garage",
+   "label": "Shabbos ritual",
+   "domainId": "faith"
+  },
+  {
+   "label": "Hour of Power (light walk) + Human Garage",
    "domainId": "body"
   },
   {
-   "label": "Creative block (10 min)",
-   "domainId": "music"
-  },
-  {
-   "label": "Income block (10 min) right after lunch",
-   "domainId": "career"
+   "label": "One cozy moment of real connection",
+   "domainId": "kindness"
   }
  ],
  "sections": [
@@ -27,17 +27,17 @@
     [
      "m1",
      "Morning",
-     "Walk + gym + Human Garage 💪 (Ember)"
+     "Shabbos ritual 🕯️ (Candlelight)"
     ],
     [
      "m2",
-     "3:00 PM",
-     "Creative block, 10 minutes 🎶 (Songbird)"
+     "Midday",
+     "Hour of Power light walk + Human Garage 🌅 (Ember)"
     ],
     [
      "m3",
-     "After lunch",
-     "Income block, 10 minutes: group class prep 💼 (Teacher's Bell)"
+     "Anytime",
+     "One cozy moment of real connection 💛 (Warm Bread)"
     ]
    ]
   },
@@ -48,78 +48,33 @@
    "items": [
     [
      "s1",
-     "8:20 AM",
-     "Wake up, water + Thursday check-in measurements 💧"
-    ],
-    [
-     "s3",
-     "9:30 AM",
-     "Gym: upper body, shoulder-friendly 🏋️ (Ember)"
+     "Morning",
+     "Sleep in a little, slow breakfast 🥣"
     ],
     [
      "s2",
-     "After gym",
-     "Hour of Power walk ☀️ (Ember)"
+     "Midday",
+     "Hour of Power, light and easy 🌅 (Ember)"
     ],
     [
-     "s4",
-     "After gym",
-     "Real breakfast + shake 🥣 (Ember)"
-    ],
-    [
-     "s5",
-     "Late morning",
-     "Open 🌿"
-    ],
-    [
-     "s6",
-     "After lunch",
-     "Income block, 10 minutes: group class prep 💼 (Teacher's Bell)"
-    ],
-    [
-     "s7",
-     "3:00 PM",
-     "Creative block, 10 minutes 🎶 (Songbird)"
-    ],
-    [
-     "s8",
+     "s3",
      "Afternoon",
      "Open 🌿"
     ],
     [
-     "s9",
-     "4:30 PM",
-     "Lesson, if it's on this week 🎹 (Teacher's Bell)"
+     "s4",
+     "Anytime",
+     "Human Garage 💪 (Ember)"
     ],
     [
-     "s10",
-     "5:30 PM",
-     "Lesson 🎹 (Teacher's Bell)"
+     "s5",
+     "After Shabbos",
+     "Havdalah 🕯️ (Candlelight)"
     ],
     [
-     "s11",
-     "6:00 PM",
-     "Lesson 🎹 (Teacher's Bell)"
-    ],
-    [
-     "s12",
-     "6:35 PM",
-     "Lesson 🎹 (Teacher's Bell)"
-    ],
-    [
-     "s13",
+     "s6",
      "Evening",
-     "Community night with a friend 🎉 (Warm Bread)"
-    ],
-    [
-     "s14",
-     "Before bed",
-     "Human Garage + quick room reset 🧺 (Ember)"
-    ],
-    [
-     "s15",
-     "10:30 PM",
-     "In bed, phone away, lights out by 11 😴 (Still Water)"
+     "Easy wind-down, lights out by 11:00 PM 😴 (Still Water)"
     ]
    ]
   }
