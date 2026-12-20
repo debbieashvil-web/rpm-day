@@ -1,21 +1,21 @@
 {
- "date": "2026-12-19",
- "title": "Sat Dec 19",
- "tag": "Shabbos, cozy and light 🕯️",
- "result": "A restful Shabbos with a light Hour of Power, Human Garage, and a few cozy wins.",
+ "date": "2026-12-20",
+ "title": "Sun Dec 20",
+ "tag": "Light movement, 3 lessons + meal prep 🌿",
+ "result": "Body moved gently, 10-minute creative and income sprints done, three lessons taught, meal prep set for the week, lights out by 11.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Shabbos ritual",
-   "domainId": "faith"
-  },
-  {
-   "label": "Hour of Power (light walk) + Human Garage",
+   "label": "Body: walk, easy movement, Human Garage",
    "domainId": "body"
   },
   {
-   "label": "One cozy moment of real connection",
-   "domainId": "kindness"
+   "label": "Creative block: 10-min voice memo or one-take clip",
+   "domainId": "music"
+  },
+  {
+   "label": "Income block: 10-min studio schedule & outreach check",
+   "domainId": "career"
   }
  ],
  "sections": [
@@ -27,17 +27,17 @@
     [
      "m1",
      "Morning",
-     "Shabbos ritual 🕯️ (Candlelight)"
+     "Walk, light movement, and Human Garage 💪 (Ember)"
     ],
     [
      "m2",
-     "Midday",
-     "Hour of Power light walk + Human Garage 🌅 (Ember)"
+     "10:00 AM",
+     "Creative block: 10-min voice memo or one-take clip 🎶 (Songbird)"
     ],
     [
      "m3",
-     "Anytime",
-     "One cozy moment of real connection 💛 (Warm Bread)"
+     "11:30 AM",
+     "Income block: 10-min studio schedule & outreach check 💼 (Teacher's Bell)"
     ]
    ]
   },
@@ -48,33 +48,48 @@
    "items": [
     [
      "s1",
-     "Morning",
-     "Sleep in a little, slow breakfast 🥣"
+     "7:30 AM",
+     "Morning walk, breakfast, water 🥣 (Ember)"
     ],
     [
      "s2",
-     "Midday",
-     "Hour of Power, light and easy 🌅 (Ember)"
+     "10:30 AM",
+     "Open — rest, tidy, or prep for the week 🌿"
     ],
     [
      "s3",
-     "Afternoon",
-     "Open 🌿"
+     "1:10 PM",
+     "Lesson 1 🎹 (Teacher's Bell)"
     ],
     [
      "s4",
-     "Anytime",
-     "Human Garage 💪 (Ember)"
+     "1:45 PM",
+     "Lesson 2 🎹 (Teacher's Bell)"
     ],
     [
      "s5",
-     "After Shabbos",
-     "Havdalah 🕯️ (Candlelight)"
+     "2:25 PM",
+     "Lesson 3 🎹 (Teacher's Bell)"
     ],
     [
      "s6",
+     "3:15 PM",
+     "Open — breathe, water, decompress 💛"
+    ],
+    [
+     "s7",
+     "5:00 PM",
+     "Meal prep hour 🍳 (Ember)"
+    ],
+    [
+     "s8",
      "Evening",
-     "Easy wind-down, lights out by 11:00 PM 😴 (Still Water)"
+     "Quick room reset 🧺 (Hearth)"
+    ],
+    [
+     "s9",
+     "10:30 PM",
+     "Wind down, lights out by 11 😴 (Still Water)"
     ]
    ]
   }
