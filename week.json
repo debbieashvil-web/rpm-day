@@ -1,429 +1,354 @@
 {
- "weekOf": "2026-11-22",
- "title": "Week of Nov 22",
- "result": "A simpler week: move strong, teach with joy, make something every weekday, and sell one small thing.",
- "why": "Work I look forward to builds the life I want. Less to carry, more to give. 💛",
+ "weekOf": "2026-12-20",
+ "title": "Week of Dec 20",
+ "result": "Stay locked on nutrition & Body musts, hit two 10-minute sprints every weekday, snap 3 product photos, and close with a cozy Shabbos.",
+ "why": "A strong, energized body, deep love and connection, creative income that builds freedom, and closeness to my Creator. 💛",
  "days": [
   {
-   "date": "2026-11-22",
+   "date": "2026-12-20",
    "dayName": "Sunday",
    "musts": [
     {
-     "label": "Vocals",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    },
-    {
-     "label": "Human Garage",
+     "label": "Body: walk + Human Garage",
      "domainId": "body",
      "coin": "Ember"
     },
     {
-     "label": "Gym session",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Income hour, fun part first",
+     "label": "10-min income sprint: studio & listing check",
      "domainId": "career",
      "coin": "Teacher's Bell"
     },
     {
-     "label": "Creative block: one-take video or music",
+     "label": "10-min creative sprint: voice memo or one-take clip",
      "domainId": "music-creativity",
      "coin": "Songbird"
     }
    ],
    "items": [
     [
-     "s1",
-     "7:00 AM",
-     "Hour of Power walk 🌅 (Ember)"
+     "dsu1",
+     "7:30 AM",
+     "Morning walk + breakfast 🥣 (Ember)"
     ],
     [
-     "s2",
-     "8:00 AM",
-     "Gym 🏋️‍♀️ (Ember)"
+     "dsu2",
+     "10:00 AM",
+     "⭐ 10-min creative sprint: voice memo or clip 🎶 (Songbird)"
     ],
     [
-     "s3",
-     "10:15 AM",
-     "Human Garage + vocals 💪🎤"
+     "dsu3",
+     "11:30 AM",
+     "⭐ 10-min income sprint: studio & listing check 💼 (Teacher's Bell)"
     ],
     [
-     "s4",
-     "11:00 AM",
-     "Weekly planning: question, delete, simplify 🗺️ (Teacher's Bell)"
+     "dsu4",
+     "1:10 PM",
+     "Lesson 1 🎹 (Teacher's Bell)"
     ],
     [
-     "s5",
-     "12:30 PM",
-     "Lesson 🎹 (Teacher's Bell)"
+     "dsu5",
+     "1:45 PM",
+     "Lesson 2 🎹 (Teacher's Bell)"
     ],
     [
-     "s6",
-     "2:30 PM",
-     "⭐ Income hour: start with the 10-min sync account 🪙 (Teacher's Bell)"
+     "dsu6",
+     "2:25 PM",
+     "Lesson 3 🎹 (Teacher's Bell)"
     ],
     [
-     "s7",
-     "3:45 PM",
-     "⭐ Creative block, 45 min 🎬 (Songbird)"
-    ],
-    [
-     "s8",
+     "dsu7",
      "5:00 PM",
-     "Meal prep hour 🍗 (Ember, Hearth)"
+     "Meal prep hour 🍳 (Ember)"
     ],
     [
-     "s9",
-     "After dinner",
-     "Piano or guitar, 10 min 🎸 (Songbird)"
+     "dsu8",
+     "Evening",
+     "Quick room reset + plan the week ✅ (Hearth)"
     ],
     [
-     "s10",
-     "11:30 PM",
-     "Lights out 😴 (Still Water)"
+     "dsu9",
+     "10:30 PM",
+     "Wind down, lights out by 11 😴 (Still Water)"
     ]
    ]
   },
   {
-   "date": "2026-11-23",
+   "date": "2026-12-21",
    "dayName": "Monday",
    "musts": [
     {
-     "label": "Vocals",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    },
-    {
-     "label": "Human Garage",
+     "label": "Body: walk + gym + Human Garage",
      "domainId": "body",
      "coin": "Ember"
     },
     {
-     "label": "Lower-body gym",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Income hour, fun part first",
+     "label": "10-min income sprint: snap 3 product photos",
      "domainId": "career",
      "coin": "Teacher's Bell"
     },
     {
-     "label": "Creative block: one-take video or music",
+     "label": "10-min creative sprint: record one clip",
      "domainId": "music-creativity",
      "coin": "Songbird"
     }
    ],
    "items": [
     [
-     "m1",
-     "Morning",
-     "Hour of Power walk 🌅 (Ember)"
+     "dmo1",
+     "7:30 AM",
+     "Morning walk 🚶 (Ember)"
     ],
     [
-     "m2",
-     "8:00 AM",
-     "Lower-body gym 🏋️‍♀️ (Ember)"
+     "dmo2",
+     "9:00 AM",
+     "Gym + Human Garage 💪 (Ember)"
     ],
     [
-     "m3",
-     "Late morning",
-     "Human Garage + vocals 💪🎤"
-    ],
-    [
-     "m4",
+     "dmo3",
      "After lunch",
-     "⭐ Income hour, fun part first ☕ (Teacher's Bell)"
+     "⭐ 10-min income sprint: snap 3 product photos 📸 (Teacher's Bell)"
     ],
     [
-     "m5",
-     "3:30 PM",
-     "⭐ Creative block, 45 min 🎬 (Songbird)"
+     "dmo4",
+     "Afternoon",
+     "⭐ 10-min creative sprint: record one clip 🎥 (Songbird)"
     ],
     [
-     "m6",
-     "After dinner",
-     "Piano or guitar, 10 min 🎸 (Songbird)"
+     "dmo5",
+     "Evening",
+     "One real connection 💛 (Heartstring)"
     ],
     [
-     "m7",
-     "11:30 PM",
-     "Lights out 😴 (Still Water)"
+     "dmo6",
+     "10:30 PM",
+     "Phone on the charger, lights out by 11 😴 (Still Water)"
     ]
    ]
   },
   {
-   "date": "2026-11-24",
+   "date": "2026-12-22",
    "dayName": "Tuesday",
    "musts": [
     {
-     "label": "Vocals",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    },
-    {
-     "label": "Human Garage",
+     "label": "Body: walk + Human Garage",
      "domainId": "body",
      "coin": "Ember"
     },
     {
-     "label": "Creative block: one-take video or music",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    },
-    {
-     "label": "Income hour, fun part first",
+     "label": "10-min income sprint: skim roadmap + 1 outreach",
      "domainId": "career",
      "coin": "Teacher's Bell"
+    },
+    {
+     "label": "10-min creative sprint: music or content rep",
+     "domainId": "music-creativity",
+     "coin": "Songbird"
     }
    ],
    "items": [
     [
-     "t1",
-     "Morning",
-     "Hour of Power walk 🌅 (Ember)"
+     "dtu1",
+     "7:30 AM",
+     "Morning walk 🚶 (Ember)"
     ],
     [
-     "t2",
+     "dtu2",
      "9:00 AM",
-     "⭐ Creative block, 1 hour: one-take video or music 🎬 (Songbird)"
+     "⭐ 10-min creative sprint: music or content rep 🎶 (Songbird)"
     ],
     [
-     "t3",
-     "10:15 AM",
-     "Human Garage + vocals 💪🎤"
-    ],
-    [
-     "t4",
-     "After lunch",
-     "⭐ Income hour: pick the first offer and test price 🪙 (Teacher's Bell)"
-    ],
-    [
-     "t5",
-     "After dinner",
-     "Piano or guitar, 10 min 🎸 (Songbird)"
-    ],
-    [
-     "t6",
-     "11:30 PM",
-     "Lights out 😴 (Still Water)"
-    ]
-   ]
-  },
-  {
-   "date": "2026-11-25",
-   "dayName": "Wednesday",
-   "musts": [
-    {
-     "label": "Vocals",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    },
-    {
-     "label": "Human Garage",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Upper/pull gym",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Income hour, fun part first",
-     "domainId": "career",
-     "coin": "Teacher's Bell"
-    },
-    {
-     "label": "Creative block: one-take video or music",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    }
-   ],
-   "items": [
-    [
-     "w1",
-     "Morning",
-     "Hour of Power walk 🌅 (Ember)"
-    ],
-    [
-     "w2",
-     "8:00 AM",
-     "Upper/pull gym 🏋️‍♀️ (Ember)"
-    ],
-    [
-     "w3",
-     "Late morning",
-     "Human Garage + vocals 💪🎤"
-    ],
-    [
-     "w4",
-     "After lunch",
-     "⭐ Income hour, fun part first ☕ (Teacher's Bell)"
-    ],
-    [
-     "w5",
-     "4:00 PM",
-     "⭐ Creative block, 45 min 🎬 (Songbird)"
-    ],
-    [
-     "w6",
-     "5:45 PM",
-     "Lessons 🎸🎹 (Teacher's Bell)"
-    ],
-    [
-     "w7",
-     "11:30 PM",
-     "Lights out 😴 (Still Water)"
-    ]
-   ]
-  },
-  {
-   "date": "2026-11-26",
-   "dayName": "Thursday",
-   "musts": [
-    {
-     "label": "Vocals",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    },
-    {
-     "label": "Human Garage",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Lower-body gym",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Income hour, fun part first",
-     "domainId": "career",
-     "coin": "Teacher's Bell"
-    },
-    {
-     "label": "Creative block: one-take video or music",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    }
-   ],
-   "items": [
-    [
-     "h1",
-     "Morning",
-     "Hour of Power walk 🌅 (Ember)"
-    ],
-    [
-     "h2",
-     "8:00 AM",
-     "Lower-body gym 🏋️‍♀️ (Ember)"
-    ],
-    [
-     "h3",
-     "Late morning",
-     "Human Garage + vocals 💪🎤"
-    ],
-    [
-     "h4",
-     "After lunch",
-     "⭐ Income hour, fun part first ☕ (Teacher's Bell)"
-    ],
-    [
-     "h5",
-     "3:30 PM",
-     "⭐ Creative block, 45 min 🎬 (Songbird)"
-    ],
-    [
-     "h6",
-     "5:30 PM",
-     "Lessons, if still on for the holiday 🎹 (Teacher's Bell)"
-    ],
-    [
-     "h7",
-     "Evening",
-     "Thanksgiving with family 🦃 (Warm Bread)"
-    ],
-    [
-     "h8",
-     "11:30 PM",
-     "Lights out 😴 (Still Water)"
-    ]
-   ]
-  },
-  {
-   "date": "2026-11-27",
-   "dayName": "Friday",
-   "musts": [
-    {
-     "label": "Vocals",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    },
-    {
-     "label": "Human Garage",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Low-impact cardio, 30-40 min",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Income hour, fun part first",
-     "domainId": "career",
-     "coin": "Teacher's Bell"
-    },
-    {
-     "label": "Shabbos prep",
-     "domainId": "faith",
-     "coin": "Candlelight"
-    }
-   ],
-   "items": [
-    [
-     "f1",
+     "dtu3",
      "Morning",
      "Human Garage 💪 (Ember)"
     ],
     [
-     "f2",
-     "Morning",
-     "Low-impact cardio, 30-40 min 🚲 (Ember)"
+     "dtu4",
+     "After lunch",
+     "⭐ 10-min income sprint: skim roadmap + 1 outreach 🪙 (Teacher's Bell)"
     ],
     [
-     "f3",
-     "Late morning",
-     "Vocals 🎤 (Songbird)"
+     "dtu5",
+     "Evening",
+     "Room reset + prep for tomorrow 🧺 (Hearth)"
     ],
     [
-     "f4",
-     "12:30 PM",
-     "⭐ Income hour, short and sweet ☕ (Teacher's Bell)"
-    ],
-    [
-     "f5",
-     "Afternoon",
-     "Help with Shabbos prep 🕯️ (Candlelight, Hearth)"
-    ],
-    [
-     "f6",
-     "Candle lighting",
-     "Light candles and rest 🕯️ (Candlelight)"
-    ],
-    [
-     "f7",
-     "11:30 PM",
-     "Lights out 😴 (Still Water)"
+     "dtu6",
+     "10:30 PM",
+     "Phone on the charger, lights out by 11 😴 (Still Water)"
     ]
    ]
   },
   {
-   "date": "2026-11-28",
+   "date": "2026-12-23",
+   "dayName": "Wednesday",
+   "musts": [
+    {
+     "label": "Body: walk + gym + Human Garage",
+     "domainId": "body",
+     "coin": "Ember"
+    },
+    {
+     "label": "10-min income sprint: follow up with one lead",
+     "domainId": "career",
+     "coin": "Teacher's Bell"
+    },
+    {
+     "label": "10-min creative sprint: edit or record one clip",
+     "domainId": "music-creativity",
+     "coin": "Songbird"
+    }
+   ],
+   "items": [
+    [
+     "dwe1",
+     "7:30 AM",
+     "Morning walk 🚶 (Ember)"
+    ],
+    [
+     "dwe2",
+     "9:00 AM",
+     "Gym + Human Garage 💪 (Ember)"
+    ],
+    [
+     "dwe3",
+     "After lunch",
+     "⭐ 10-min income sprint: follow up with one lead 🪙 (Teacher's Bell)"
+    ],
+    [
+     "dwe4",
+     "Afternoon",
+     "⭐ 10-min creative sprint: edit or record one clip 🎥 (Songbird)"
+    ],
+    [
+     "dwe5",
+     "5:45 PM",
+     "Lesson 1 🎸 (Teacher's Bell)"
+    ],
+    [
+     "dwe6",
+     "6:30 PM",
+     "Lesson 2 🎹 (Teacher's Bell)"
+    ],
+    [
+     "dwe7",
+     "10:30 PM",
+     "Phone on the charger, lights out by 11 😴 (Still Water)"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "dayName": "Thursday",
+   "musts": [
+    {
+     "label": "Body: walk + Human Garage",
+     "domainId": "body",
+     "coin": "Ember"
+    },
+    {
+     "label": "10-min income sprint: one listing or studio task",
+     "domainId": "career",
+     "coin": "Teacher's Bell"
+    },
+    {
+     "label": "10-min creative sprint: voice memo or song idea",
+     "domainId": "music-creativity",
+     "coin": "Songbird"
+    }
+   ],
+   "items": [
+    [
+     "dth1",
+     "7:30 AM",
+     "Morning walk 🚶 (Ember)"
+    ],
+    [
+     "dth2",
+     "9:00 AM",
+     "⭐ 10-min creative sprint: voice memo or song idea 🎶 (Songbird)"
+    ],
+    [
+     "dth3",
+     "Morning",
+     "Human Garage 💪 (Ember)"
+    ],
+    [
+     "dth4",
+     "After lunch",
+     "⭐ 10-min income sprint: one listing or studio task 🪙 (Teacher's Bell)"
+    ],
+    [
+     "dth5",
+     "5:30 PM",
+     "Lesson 1 🎹 (Teacher's Bell)"
+    ],
+    [
+     "dth6",
+     "6:00 PM",
+     "Lesson 2 🎹 (Teacher's Bell)"
+    ],
+    [
+     "dth7",
+     "6:35 PM",
+     "Lesson 3 🎹 (Teacher's Bell)"
+    ],
+    [
+     "dth8",
+     "10:30 PM",
+     "Phone on the charger, lights out by 11 😴 (Still Water)"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "dayName": "Friday",
+   "musts": [
+    {
+     "label": "Body: walk + gym + Human Garage",
+     "domainId": "body",
+     "coin": "Ember"
+    },
+    {
+     "label": "10-min income sprint: wrap one small task",
+     "domainId": "career",
+     "coin": "Teacher's Bell"
+    }
+   ],
+   "items": [
+    [
+     "dfr1",
+     "7:30 AM",
+     "Morning walk 🚶 (Ember)"
+    ],
+    [
+     "dfr2",
+     "9:00 AM",
+     "Gym + Human Garage 💪 (Ember)"
+    ],
+    [
+     "dfr3",
+     "After lunch",
+     "⭐ 10-min income sprint: wrap one small task 🪙 (Teacher's Bell)"
+    ],
+    [
+     "dfr4",
+     "Afternoon",
+     "Get ready for Shabbos 🕯️ (Candlelight)"
+    ],
+    [
+     "dfr5",
+     "Before sunset",
+     "Candle lighting 🕯️ (Candlelight)"
+    ],
+    [
+     "dfr6",
+     "Evening",
+     "Light, cozy Shabbos dinner 🍷 (Candlelight)"
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-26",
    "dayName": "Saturday",
    "musts": [
     {
@@ -432,51 +357,36 @@
      "coin": "Ember"
     },
     {
-     "label": "Human Garage",
-     "domainId": "body",
-     "coin": "Ember"
-    },
-    {
-     "label": "Vocals, gentle",
-     "domainId": "music-creativity",
-     "coin": "Songbird"
-    },
-    {
-     "label": "Keep Shabbos 🕯️",
-     "domainId": "faith",
-     "coin": "Candlelight"
+     "label": "One small cozy win",
+     "domainId": "career",
+     "coin": "Teacher's Bell"
     }
    ],
    "items": [
     [
-     "a1",
+     "dsa1",
      "Morning",
-     "Hour of Power walk 🌅 (Ember)"
+     "Shabbos ritual 🕯️ (Candlelight)"
     ],
     [
-     "a2",
-     "Morning",
-     "Human Garage 💪 (Ember)"
+     "dsa2",
+     "Late morning",
+     "Hour of Power ⚡ (Candlelight)"
     ],
     [
-     "a3",
-     "Anytime",
-     "Vocals, gentle 🎤 (Songbird)"
-    ],
-    [
-     "a4",
+     "dsa3",
      "Afternoon",
-     "Rest, a friend, or 10 min of Torah or gratitude 📖 (Candlelight, Warm Bread)"
+     "Cozy walk or rest 🌿 (Ember)"
     ],
     [
-     "a5",
-     "After Havdalah",
-     "One small cozy win ☕ (Teacher's Bell)"
+     "dsa4",
+     "Afternoon",
+     "One real connection 💛 (Heartstring)"
     ],
     [
-     "a6",
-     "11:30 PM",
-     "Lights out 😴 (Still Water)"
+     "dsa5",
+     "After Shabbos",
+     "Havdalah + a calm night ✨ (Still Water)"
     ]
    ]
   }
