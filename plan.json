@@ -1,16 +1,16 @@
 {
- "date": "2026-12-21",
- "title": "Mon Dec 21",
- "tag": "Gym, errands + group class launch push 💪",
- "result": "Body trained and nourished, Human Garage study done, group class outreach moving, scheduling block cleared, creative sprint done, lights out by 11.",
+ "date": "2026-12-22",
+ "title": "Tue Dec 22",
+ "tag": "Lower body, group class prep + 3 lessons 🎹",
+ "result": "Body trained and nourished, Human Garage study done, appointment covered, group class prep moving, creative sprint done, 3 great lessons, lights out by 11.",
  "why": "A healthy, energized body, love, reaching millions with my music, and closeness to my Creator. 💛",
  "musts": [
   {
-   "label": "Body: walk, upper body gym, Human Garage",
+   "label": "Body: walk, lower body gym, Human Garage",
    "domainId": "body"
   },
   {
-   "label": "Income block: 10+ min group class outreach & launch prep",
+   "label": "Income block: 10+ min group class prep & Class 1 run-through",
    "domainId": "career"
   },
   {
@@ -27,16 +27,16 @@
     [
      "m1",
      "Morning",
-     "Walk, upper body gym, and Human Garage 💪 (Ember)"
+     "Walk, lower body gym, and Human Garage 💪 (Ember)"
     ],
     [
      "m2",
-     "1:00 PM",
-     "Income block: group class outreach & launch prep (10+ min) 💼 (Teacher's Bell)"
+     "1:45 PM",
+     "Income block: group class prep & Class 1 run-through (10+ min) 💼 (Teacher's Bell)"
     ],
     [
      "m3",
-     "4:00 PM",
+     "3:30 PM",
      "Creative block: 10-min voice memo or one-take clip 🎶 (Songbird)"
     ]
    ]
@@ -54,55 +54,65 @@
     [
      "s2",
      "9:00 AM",
-     "Upper body gym session 🏋️‍♀️ (Ember)"
+     "Lower body gym session 🏋️‍♀️ (Ember)"
     ],
     [
      "s3",
-     "10:15 AM",
-     "Grocery & errand run 🛒 (Ember)"
+     "11:00 AM",
+     "Human Garage study block (20 min) 🔥 (Teacher's Bell)"
     ],
     [
      "s4",
      "11:30 AM",
-     "Human Garage study block (20 min) 🔥 (Teacher's Bell)"
-    ],
-    [
-     "s5",
-     "12:00 PM",
      "Lunch + breathe 🥗 (Ember)"
     ],
     [
+     "s5",
+     "12:30 PM",
+     "Appointment 📅"
+    ],
+    [
      "s6",
-     "1:00 PM",
-     "Income block: group class outreach & launch prep 💼 (Teacher's Bell)"
+     "1:45 PM",
+     "Income block: group class prep & Class 1 run-through (10+ min) 💼 (Teacher's Bell)"
     ],
     [
      "s7",
-     "2:00 PM",
-     "Scheduling & phone calls block 📅 (Oak)"
-    ],
-    [
-     "s8",
-     "2:45 PM",
+     "2:30 PM",
      "Open — rest, recharge, or tidy 🌿"
     ],
     [
-     "s9",
-     "4:00 PM",
+     "s8",
+     "3:30 PM",
      "Creative block: 10-min voice memo or one-take clip 🎶 (Songbird)"
+    ],
+    [
+     "s9",
+     "4:15 PM",
+     "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s10",
      "5:00 PM",
-     "Open — dinner, unwind, Human Garage stretch 💛"
+     "Lesson 🎹 (Teacher's Bell)"
     ],
     [
      "s11",
+     "5:40 PM",
+     "Lesson 🎹 (Teacher's Bell)"
+    ],
+    [
+     "s12",
+     "6:30 PM",
+     "Open — dinner, unwind, Human Garage stretch 💛"
+    ],
+    [
+     "s13",
      "Evening",
      "Quick room reset 🧺 (Hearth)"
     ],
     [
-     "s12",
+     "s14",
      "10:30 PM",
      "Wind down, lights out by 11 😴 (Still Water)"
     ]
